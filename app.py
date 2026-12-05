@@ -26,26 +26,37 @@ st.set_page_config(page_title="Restaurant Demand Planner", page_icon="🍽️", 
 
 # ---------------------------------------------------------------- header
 
-st.markdown(
-    '<div class="app-title">🍽️ Restaurant Demand Planner</div>',
-    unsafe_allow_html=True
-)
+st.markdown("""
+<style>
+    .block-container {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
 
-st.markdown(
-    '<div class="app-subtitle">Forecast smarter. Staff efficiently. Reduce food waste.</div>',
-    unsafe_allow_html=True
-)
+    .app-title {
+        font-size: 2.3rem;
+        font-weight: 700;
+        color: #173B35;
+        margin-bottom: 0.2rem;
+        line-height: 1.2;
+    }
 
-st.markdown(
-    f'<div class="restaurant-summary">'
-    f'<strong>{store.air_genre_name}</strong> | {store.air_area_name}'
-    f'<p style="margin-top: 8px; margin-bottom: 0;">'
-    f'Typical daily demand: <strong>{store.store_median:.0f} guests</strong> '
-    f'based on {int(store.store_days_open)} days of historical data.'
-    f'</p>'
-    f'</div>',
-    unsafe_allow_html=True
-)
+    .app-subtitle {
+        font-size: 1rem;
+        color: #66736C;
+        margin-bottom: 1.25rem;
+    }
+
+    .restaurant-summary {
+        background-color: #F4F7F4;
+        border: 1px solid #E1E8E1;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 20px;
+        color: #263D34;
+    }
+</style>
+""", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------- header
 
