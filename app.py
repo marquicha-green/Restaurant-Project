@@ -873,24 +873,24 @@ with tab_week:
 # Muted Red Line Chart with 80% Likely Range
 # ============================================================
 
-  st.markdown("#### Weekly Guest Demand Forecast")
+st.markdown("#### Weekly Guest Demand Forecast")
   
-  st.caption(
+st.caption(
       "Explore expected customer demand over the next seven days "
       "and the uncertainty surrounding each forecast."
   )
   
       # Keep the days in chronological order
-      order = list(wk["Day"])
+order = list(wk["Day"])
       
       # Colors matching the restaurant dashboard
-      FORECAST_RED = "#A2555F"
-      FORECAST_DARK = "#8F4450"
-      RANGE_BLUSH = "#E9C9CE"
-      CHART_TEXT = "#6A655F"
+FORECAST_RED = "#A2555F"
+FORECAST_DARK = "#8F4450"
+RANGE_BLUSH = "#E9C9CE"
+CHART_TEXT = "#6A655F"
       
       # Shared horizontal axis
-      x_axis = alt.X(
+x_axis = alt.X(
           "Day:N",
           sort=order,
           title=None,
@@ -904,7 +904,7 @@ with tab_week:
       )
       
       # 1. Shaded 80% likely range
-      range_band = alt.Chart(wk).mark_area(
+range_band = alt.Chart(wk).mark_area(
           color=RANGE_BLUSH,
           opacity=0.45
       ).encode(
@@ -918,7 +918,7 @@ with tab_week:
       )
       
       # 2. Expected guest forecast line
-      forecast_line = alt.Chart(wk).mark_line(
+forecast_line = alt.Chart(wk).mark_line(
           color=FORECAST_RED,
           strokeWidth=3,
           point=False
@@ -932,7 +932,7 @@ with tab_week:
       )
       
       # 3. Interactive points with hover details
-      forecast_points = alt.Chart(wk).mark_circle(
+forecast_points = alt.Chart(wk).mark_circle(
           color=FORECAST_DARK,
           size=95,
           opacity=1
@@ -976,7 +976,7 @@ with tab_week:
       )
       
       # 4. Combine the shaded range, line, and points
-      weekly_chart = (
+weekly_chart = (
           range_band + forecast_line + forecast_points
       ).properties(
           height=300,
@@ -991,12 +991,12 @@ with tab_week:
       )
       
       # 5. Display the chart
-      st.altair_chart(
+st.altair_chart(
           weekly_chart,
           width="stretch"
       )
       
-      st.caption(
+st.caption(
           "The muted-red line shows expected guests. "
           "The shaded area represents the 80% likely range. "
           "Hover over any point for staffing and cost details."
