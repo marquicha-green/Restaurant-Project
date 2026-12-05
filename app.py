@@ -774,7 +774,7 @@ with tab_day:
         with m3:
               st.markdown(
                 f'<div class="metric-card">'
-                f'<div class="metric-label">Already Booked</div>'
+                f'<div class="metric-label">Advance Reservations</div>'
                 f'<div class="metric-value">{reservations}</div>'
                 f'<div class="metric-subtext">'
                 f'{str(assumptions["no_show"]) + "% no-shows assumed" if assumptions["no_show"] else "Advance reservations"}'
@@ -831,7 +831,7 @@ with tab_day:
 
 # ---------------------------------------------------------------- week ahead
 with tab_week:
-    start = st.date_input("Week starting", date.today() + timedelta(days=1), key="week_start")
+    start = st.date_input("Week Starting: ", date.today() + timedelta(days=1), key="week_start")
     days = [start + timedelta(days=i) for i in range(7)]
     hols = holiday_set(tuple(sorted({d.year for d in days})))
     defaults = []
@@ -1085,8 +1085,8 @@ with tab_hist:
     else:
         long = h.melt(id_vars="visit_date", value_vars=["visitors", "reserve_visitors"],
                       var_name="series", value_name="guests")
-        long["series"] = long["series"].map({"visitors": "Guests served",
-                                             "reserve_visitors": "Booked in advance"})
+        long["series"] = long["series"].map({"visitors": "Guests Served",
+                                             "reserve_visitors": "Advance Reservations"})
         chart = alt.Chart(long).mark_line(strokeWidth=2, point=alt.OverlayMarkDef(size=20)).encode(
             x=alt.X("visit_date:T", title=None),
             y=alt.Y("guests:Q", title="Guests"),
@@ -1122,13 +1122,13 @@ with tab_hist:
             y=alt.Y("store_dow_median:Q", title="Typical guests (median)"),
             tooltip=[alt.Tooltip("Day:N"), alt.Tooltip("store_dow_median:Q", title="Typical guests", format=".0f"),
                      alt.Tooltip("dow_days_open:Q", title="Days in data")])
-        st.markdown("##### Typical guests by weekday")
+        st.markdown("##### Guest Demand by Day of the Week")
         st.altair_chart(dchart.properties(height=240), width="stretch")
 
         if CUSTOM_HIST is not None:
             bt = backtest_custom(CUSTOM_HIST)
             if bt:
-                st.markdown("##### How well does the model fit this restaurant?")
+                st.markdown("##### Forecast Accuracy & Performance")
                 st.markdown(f"We built this restaurant's profile from its data **before {bt['start']}**, "
                             f"then forecast the {bt['days']} days from {bt['start']} to {bt['end']} "
                             "and compared with what actually happened.")
@@ -1172,7 +1172,7 @@ with tab_model:
 
     c1, c2 = st.columns(2, gap="large")
     with c1:
-        st.markdown("##### What the Model Relies On")
+        st.markdown("##### Key Forecasting Factors")
         imp = IMPORTANCE.sort_values("importance", ascending=False).head(12).copy()
         imp["feature"] = imp["feature"].map(lambda f: FEATURE_LABELS.get(f, f))
         ichart = alt.Chart(imp).mark_bar(color="#A2555F", cornerRadiusTopRight=4, cornerRadiusBottomRight=4, size=16).encode(
@@ -1181,7 +1181,7 @@ with tab_model:
             tooltip=[alt.Tooltip("feature:N"), alt.Tooltip("importance:Q", format=".3f")])
         st.altair_chart(ichart.properties(height=340), width="stretch")
     with c2:
-        st.markdown("##### Test period: total daily guests, all restaurants")
+        st.markdown("##### Actual vs. Predicted Guest Demand")
         hl = HOLDOUT.melt(id_vars="visit_date", value_vars=["actual", "random_forest", "last_week"],
                           var_name="series", value_name="guests")
         names = {"actual": "Actual", "random_forest": "Random forest", "last_week": "Same day last week"}
@@ -1198,7 +1198,7 @@ with tab_model:
         st.altair_chart(hchart.properties(height=340), width="stretch")
 
     ec = META["error_cost"]
-    st.markdown(f"##### Cost of forecast errors\nAssuming each guest we **didn't** plan for costs "
+    st.markdown(f"##### Estimated Cost of Forecast Error\nAssuming each guest we **didn't** plan for costs "
                 f"${ec['under']:.0f} (lost sales, slow service) and each planned guest who didn't come costs "
                 f"${ec['over']:.0f} (idle labor, waste):")
     st.dataframe(pd.Series(ec["per_model"], name="$ per restaurant per day").round(2).to_frame(),
@@ -1209,12 +1209,12 @@ with tab_model:
 # ---------------------------------------------------------------- about
 with tab_about:
     st.markdown(f"""
-### The business problem
+### The Business Problem
 Restaurants that misjudge demand either overstaff and over-prep (wasted labor and food) or
 understaff and run out (slow service, lost sales). This app forecasts daily guests and turns the
 forecast into a staffing and prep plan a manager can adjust.
 
-### How it works
+### How It Works
 - **Data:** {META['n_rows']:,} restaurant-days from the Kaggle *Recruit Restaurant Visitor Forecasting*
   dataset (Japanese restaurants, Jan 2016 – Apr 2017), joined to observed weather from each restaurant's
   nearest weather station and to reservations made at least a day ahead.
