@@ -450,7 +450,7 @@ with tab_day:
                          "reserve_visitors": reservations, "holiday": is_holiday}])
     f = forecast(store_id, row, assumptions["no_show"]).iloc[0]
     plan = staffing_plan(f.expected, f.high, assumptions)
-   with c1:
+    with c1:
           with st.expander("🌧️ Weather Impact Analysis", expanded=False):
 
             # What-if: how does rain change the forecast, everything else held fixed?
