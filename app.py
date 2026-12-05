@@ -76,6 +76,57 @@ st.markdown("""
     color: #173B35;
     font-weight: 700;
 }
+
+/* NEW RESTAURANT THEME */
+
+/* Main application background */
+[data-testid="stAppViewContainer"] {
+    background-color: #F7F6F2;
+}
+
+/* Sidebar background */
+[data-testid="stSidebar"] {
+    background-color: #EDF2EC;
+}
+
+/* Main content spacing */
+.block-container {
+    padding-top: 2rem;
+}
+
+/* Restaurant summary */
+.restaurant-summary {
+    background-color: #E5EFE8;
+    border: 1px solid #D5E3D7;
+    border-radius: 12px;
+    color: #173B35;
+}
+
+/* Dashboard metric cards */
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E0E7DE;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 3px 10px rgba(23, 59, 53, 0.05);
+}
+
+/* Metric labels */
+[data-testid="stMetricLabel"] {
+    color: #68786D;
+}
+
+/* Metric values */
+[data-testid="stMetricValue"] {
+    color: #173B35;
+    font-weight: 700;
+}
+
+/* Forecast tabs - selected underline */
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #173B35;
+    border-bottom-color: #173B35;
+}
 </style>
 """, unsafe_allow_html=True)
 
