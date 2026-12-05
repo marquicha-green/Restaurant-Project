@@ -538,7 +538,6 @@ with tab_day:
                 "staffing and inventory. Estimates are based on "
                 "your planning assumptions."
             )
-        )
 
 # ---------------------------------------------------------------- week ahead
 with tab_week:
