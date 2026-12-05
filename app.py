@@ -1123,7 +1123,7 @@ with tab_hist:
             tooltip=[alt.Tooltip("Day:N"), alt.Tooltip("store_dow_median:Q", title="Typical guests", format=".0f"),
                      alt.Tooltip("dow_days_open:Q", title="Days in data")])
         st.markdown("##### Typical guests by weekday")
-        st.altair_chart(dchart.properties(height=240), width="stretch")
+        st.altair_chart(dchart.properties(height=400), width="stretch")
 
         if CUSTOM_HIST is not None:
             bt = backtest_custom(CUSTOM_HIST)
