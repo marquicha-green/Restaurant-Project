@@ -505,7 +505,6 @@ with tab_day:
         p3.metric("Portions to prep", plan["prep"])
         p4.metric("Labor cost", f"${plan['labor_cost']:,.0f}")
         st.caption(f"Labor is {plan['labor_pct']:.0f}% of expected revenue. "
-                   f"Food cost for planned prep: ${plan['food_cost']:,.0f}. "
                    "Change the ratios in the sidebar to match your restaurant.")
 
         st.divider()
