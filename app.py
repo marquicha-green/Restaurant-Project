@@ -24,6 +24,41 @@ from features import (DOW_NAMES, add_calendar_features, attach_store_profiles, c
 
 st.set_page_config(page_title="Restaurant Demand Planner", page_icon="🍽️", layout="wide")
 
+st.markdown("""
+<style>
+    /* Main dashboard spacing */
+    .block-container {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    /* Application title */
+    .app-title {
+        font-size: 2.3rem;
+        font-weight: 750;
+        color: #173B35;
+        margin-bottom: 0.2rem;
+    }
+
+    /* Application subtitle */
+    .app-subtitle {
+        font-size: 1rem;
+        color: #66736C;
+        margin-bottom: 1.25rem;
+    }
+
+    /* Restaurant information */
+    .restaurant-summary {
+        background-color: #F4F7F4;
+        border: 1px solid #E1E8E1;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 20px;
+        color: #263D34;
+    }
+</style>
+""", unsafe_allow_html=True)
+
 ROOT = Path(__file__).parent
 # Look in model/ first; fall back to the repo root in case the files were uploaded without their folder.
 MODEL_DIR = ROOT / "model" if (ROOT / "model" / "model.joblib").exists() else ROOT
