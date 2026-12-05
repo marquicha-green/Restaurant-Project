@@ -454,7 +454,7 @@ with tab_day:
           with st.expander("🌧️ Weather Impact Analysis", expanded=False):
 
             # What-if: how does rain change the forecast, everything else held fixed?
-          grid = pd.DataFrame({"precipitation": np.arange(0, 100.1, 2.5)})  # the slider's full range
+              grid = pd.DataFrame({"precipitation": np.arange(0, 100.1, 2.5)})  # the slider's full range
           grid = grid.assign(visit_date=day, avg_temperature=temp,
                            reserve_visitors=reservations, holiday=is_holiday)
           g = forecast(store_id, grid, assumptions["no_show"])
@@ -469,9 +469,9 @@ with tab_day:
                      alt.Tooltip("high:Q", title="High", format=".0f")])
           now = alt.Chart(pd.DataFrame({"x": [precip]})).mark_rule(color=MUTED, strokeDash=[4, 4]).encode(x="x:Q")
       
-        st.markdown("##### What if it rains?")
-        st.altair_chart((band + line + now).properties(height=220), width="stretch")
-        st.caption("Expected guests (line) and 80% range (shaded) at different rain levels, "
+          st.markdown("##### What if it rains?")
+          st.altair_chart((band + line + now).properties(height=220), width="stretch")
+          st.caption("Expected guests (line) and 80% range (shaded) at different rain levels, "
                    "with your other inputs held fixed. The dashed line is your current input.")
     with c2:
         st.subheader(f"{DOW_NAMES[day.weekday()]}, {day:%B %d, %Y}")
