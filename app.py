@@ -1001,6 +1001,71 @@ with tab_week:
           "The shaded area represents the 80% likely range. "
           "Hover over any point for staffing and cost details."
       )
+  
+    # ============================================================
+    # WEEK AHEAD - SEVEN DAY PLANNING TABLE
+    # ============================================================
+
+    st.markdown("#### Seven-Day Planning Details")
+
+    st.caption(
+        "Review daily demand forecasts, reservations, "
+        "recommended staffing, preparation quantities, "
+        "and estimated operating costs."
+    )
+
+    display_week = wk[
+        [
+            "Day",
+            "booked",
+            "expected",
+            "low",
+            "high",
+            "servers",
+            "cooks",
+            "prep",
+            "labor_cost",
+            "food_cost"
+        ]
+    ].copy()
+
+    display_week.columns = [
+        "Day",
+        "Booked",
+        "Expected",
+        "Low",
+        "High",
+        "Servers",
+        "Kitchen",
+        "Prep Portions",
+        "Labor $",
+        "Food $"
+    ]
+
+    st.dataframe(
+        display_week,
+        use_container_width=True,
+        hide_index=True,
+        column_config={
+            "Labor $": st.column_config.NumberColumn(
+                "Labor $",
+                format="$%.0f"
+            ),
+            "Food $": st.column_config.NumberColumn(
+                "Food $",
+                format="$%.0f"
+            )
+        }
+    )
+
+    st.download_button(
+        "Download This Week's Plan (CSV)",
+        data=display_week.to_csv(index=False),
+        file_name="restaurant_weekly_plan.csv",
+        mime="text/csv"
+    )
+
+
 
 # ---------------------------------------------------------------- history
 with tab_hist:
