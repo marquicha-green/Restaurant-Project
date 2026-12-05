@@ -325,23 +325,23 @@ with st.sidebar:
             horizontal=True
         )
       
-    CUSTOM_HIST, FLAGGED, EXCLUDED = None, pd.DataFrame(), False
-    if source == "Dataset restaurants":
+      CUSTOM_HIST, FLAGGED, EXCLUDED = None, pd.DataFrame(), False
+      if source == "Dataset restaurants":
         prefs = ["All areas"] + sorted(STORES.prefecture.unique())
         pref = st.selectbox("Area", prefs)
         pool = STORES if pref == "All areas" else STORES[STORES.prefecture == pref]
         genre = st.selectbox("Cuisine", ["All cuisines"] + sorted(pool.air_genre_name.unique()))
-        if genre != "All cuisines":
+          if genre != "All cuisines":
             pool = pool[pool.air_genre_name == genre]
         pool = pool.sort_values("label")
         store_id = st.selectbox("Restaurant", pool.air_store_id,
                                 format_func=lambda s: STORES.set_index("air_store_id").at[s, "label"])
         DATA_SIG = "dataset"
-    else:
+      else:
         upload = st.file_uploader("Daily history (CSV)", type="csv",
                                   help="Columns: date, visitors, and optionally reservations, "
                                        "avg_temperature (°C), precipitation (mm).")
-        if upload is None:
+          if upload is None:
             st.caption("No file uploaded, so the sample restaurant *Sakura Lane Izakaya* is shown.")
         # Fingerprint of the data, so every input resets when a different file is loaded.
         DATA_SIG = hashlib.md5(upload.getvalue()).hexdigest()[:10] if upload is not None else "sample"
@@ -351,23 +351,23 @@ with st.sidebar:
                              index=META["genres"].index("Izakaya") if "Izakaya" in META["genres"] else 0)
         tokyo = [i for i, p in enumerate(META["prefectures"]) if p.startswith("T")]
         pref = st.selectbox("Area", META["prefectures"], index=tokyo[0] if tokyo else 0)
-        try:
+          try:
             CUSTOM_HIST, NOTES = read_restaurant_csv(upload if upload is not None else SAMPLE_CSV)
-        except Exception as exc:
+          except Exception as exc:
             st.error(f"Couldn't read that file: {exc}")
             st.stop()
-        if NOTES["duplicate_dates"]:
+          if NOTES["duplicate_dates"]:
             st.info(f"{NOTES['duplicate_dates']} date(s) appeared on more than one row. They were combined: "
                     "guests and bookings added together, and the day's weather counted once.")
-        if not NOTES["has_reservations"]:
+          if not NOTES["has_reservations"]:
             st.info("No reservations column, so bookings start at 0. Enter them in the planner if you have them.")
         FLAGGED = CUSTOM_HIST[CUSTOM_HIST.flagged]
-        if len(FLAGGED):
+          if len(FLAGGED):
             lines = "\n".join(f"- {r.visit_date:%b %d, %Y}: {r.visitors:,.0f} guests" for r in FLAGGED.head(8).itertuples())
             st.warning(f"**{len(FLAGGED)} day(s) look unusual** compared with a typical "
                        f"{NOTES['median']:.0f} guests. Check whether each was a real event or a typo:\n{lines}")
             EXCLUDED = st.checkbox("Leave these days out of the forecast", value=True, key=f"excl_{DATA_SIG}")
-            if EXCLUDED:
+              if EXCLUDED:
                 CUSTOM_HIST = CUSTOM_HIST[~CUSTOM_HIST.flagged]
         c_tbl, c_dow, c_wx, c_recent = build_custom_tables(CUSTOM_HIST.drop(columns="flagged"), name, genre, pref)
         STORES = pd.concat([STORES, c_tbl], ignore_index=True)
