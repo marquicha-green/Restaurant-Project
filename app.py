@@ -26,313 +26,343 @@ st.set_page_config(page_title="Restaurant Demand Planner", page_icon="🍽️", 
 
 # ---------------------------------------------------------------- header
 
-
-# ============================================================
-# RESTAURANT DEMAND PLANNER - ESPRESSO & CREAM THEME
-# ============================================================
-
 st.markdown("""
 <style>
-
-/* -----------------------------------------------------------
-   COLOR PALETTE
------------------------------------------------------------ */
-
 :root {
-    --espresso: #392B25;
-    --espresso-light: #59483F;
-    --caramel: #B87955;
-    --cream: #F8F3ED;
-    --latte: #EFE5DA;
-    --white: #FFFFFF;
-    --text-muted: #706157;
-    --border: #E6DCD2;
+    --bg-main: #f4fbfb;
+    --bg-soft: #eef7f8;
+    --surface: #ffffff;
+    --surface-2: #f8fcfc;
+
+    --navy: #0f172a;
+    --navy-2: #132238;
+    --navy-3: #1e293b;
+
+    --teal: #14b8a6;
+    --teal-bright: #2dd4bf;
+    --teal-soft: #ccfbf1;
+    --teal-faint: #ecfeff;
+
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #d9e6ea;
+
+    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    --shadow-strong: 0 14px 36px rgba(15, 23, 42, 0.18);
 }
 
-/* -----------------------------------------------------------
-   MAIN APPLICATION BACKGROUND
------------------------------------------------------------ */
-
-[data-testid="stAppViewContainer"] {
-    background-color: var(--cream);
-    color: var(--espresso);
+/* ===== App background ===== */
+.stApp {
+    background: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-soft) 100%);
+    color: var(--text);
 }
 
 .block-container {
-    padding-top: 2rem;
-    padding-bottom: 2.5rem;
-    padding-left: 2rem;
-    padding-right: 2rem;
-    max-width: 1500px;
+    max-width: 1320px;
+    padding-top: 1.25rem;
+    padding-bottom: 2rem;
 }
 
-/* -----------------------------------------------------------
-   CUSTOM APPLICATION HEADER
------------------------------------------------------------ */
-
-.app-title {
-    font-size: 2.3rem;
-    font-weight: 750;
-    color: var(--espresso);
-    line-height: 1.2;
-    margin-bottom: 0.3rem;
-}
-
-.app-subtitle {
-    font-size: 1rem;
-    color: var(--text-muted);
-    margin-bottom: 1.3rem;
-}
-
-/* -----------------------------------------------------------
-   RESTAURANT SUMMARY PANEL
------------------------------------------------------------ */
-
-.restaurant-summary {
-    background-color: var(--latte);
-    border: 1px solid #DDCEC1;
-    border-left: 4px solid var(--caramel);
-    border-radius: 12px;
-    padding: 18px 22px;
-    margin-bottom: 1.5rem;
-    color: var(--espresso);
-    box-shadow: 0 2px 8px rgba(57, 43, 37, 0.04);
-}
-
-.restaurant-summary strong {
-    color: var(--espresso);
-    font-weight: 700;
-}
-
-/* -----------------------------------------------------------
-   SIDEBAR
------------------------------------------------------------ */
-
+/* ===== Sidebar ===== */
 [data-testid="stSidebar"] {
-    background-color: var(--latte);
-    border-right: 1px solid #DDCEC1;
+    background: linear-gradient(180deg, #0b1324 0%, #102033 55%, #0f172a 100%);
+    border-right: 1px solid rgba(45, 212, 191, 0.18);
+}
+
+[data-testid="stSidebar"] * {
+    color: #e8f7f6 !important;
+}
+
+[data-testid="stSidebar"] .stMarkdown p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span {
+    color: #e8f7f6 !important;
 }
 
 [data-testid="stSidebar"] h1,
 [data-testid="stSidebar"] h2,
 [data-testid="stSidebar"] h3 {
-    color: var(--espresso);
+    color: #ffffff !important;
     font-weight: 700;
 }
-
-[data-testid="stSidebar"] label {
-    color: var(--espresso);
-}
-
-[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
-    color: var(--text-muted);
-}
-
-/* Sidebar expanders */
 
 [data-testid="stSidebar"] [data-testid="stExpander"] {
-    background-color: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 10px;
-}
-
-[data-testid="stSidebar"] [data-testid="stExpander"] summary {
-    color: var(--espresso);
-    font-weight: 600;
-}
-
-/* -----------------------------------------------------------
-   METRIC CARDS
------------------------------------------------------------ */
-
-[data-testid="stMetric"] {
-    background-color: var(--white);
-    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
     border-radius: 14px;
-    padding: 18px 20px;
-    box-shadow: 0 3px 12px rgba(57, 43, 37, 0.06);
-    min-height: 112px;
-    transition: box-shadow 0.2s ease;
-}
-
-[data-testid="stMetric"]:hover {
-    box-shadow: 0 6px 18px rgba(57, 43, 37, 0.11);
-}
-
-[data-testid="stMetricLabel"] {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-[data-testid="stMetricValue"] {
-    color: var(--espresso);
-    font-weight: 700;
-}
-
-[data-testid="stMetricDelta"] {
-    font-size: 0.78rem;
-}
-
-/* -----------------------------------------------------------
-   SECTION HEADINGS AND TEXT
------------------------------------------------------------ */
-
-h1, h2, h3, h4 {
-    color: var(--espresso);
-}
-
-[data-testid="stCaptionContainer"] {
-    color: var(--text-muted);
-}
-
-hr {
-    border-color: var(--border);
-    opacity: 0.8;
-}
-
-/* -----------------------------------------------------------
-   DASHBOARD TABS
------------------------------------------------------------ */
-
-button[data-baseweb="tab"] {
-    color: var(--text-muted);
-    font-weight: 500;
-}
-
-button[data-baseweb="tab"][aria-selected="true"] {
-    color: var(--espresso);
-    font-weight: 700;
-}
-
-[data-baseweb="tab-highlight"] {
-    background-color: var(--caramel);
-}
-
-[data-baseweb="tab-border"] {
-    background-color: var(--border);
-}
-
-/* -----------------------------------------------------------
-   INPUTS AND FORM CONTROLS
------------------------------------------------------------ */
-
-[data-testid="stNumberInput"] input,
-[data-testid="stTextInput"] input,
-[data-testid="stDateInput"] input {
-    background-color: var(--white);
-    color: var(--espresso);
-    border-radius: 8px;
-}
-
-[data-baseweb="select"] > div {
-    background-color: var(--white);
-    border-color: var(--border);
-    border-radius: 8px;
-}
-
-[data-baseweb="select"] input {
-    color: var(--espresso);
-}
-
-/* Input focus styling */
-
-[data-testid="stNumberInput"] input:focus,
-[data-testid="stTextInput"] input:focus,
-[data-testid="stDateInput"] input:focus {
-    outline-color: var(--caramel);
-}
-
-/* Sliders */
-
-[data-testid="stSlider"] [role="slider"] {
-    background-color: var(--caramel);
-    border-color: var(--caramel);
-}
-
-/* -----------------------------------------------------------
-   EXPANDABLE CONTENT SECTIONS
------------------------------------------------------------ */
-
-[data-testid="stExpander"] {
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background-color: var(--white);
-}
-
-[data-testid="stExpander"] summary {
-    color: var(--espresso);
-    font-weight: 600;
-}
-
-/* -----------------------------------------------------------
-   TABLES AND DATAFRAMES
------------------------------------------------------------ */
-
-[data-testid="stDataFrame"] {
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    margin-bottom: 0.8rem;
     overflow: hidden;
 }
 
-/* -----------------------------------------------------------
-   BUTTONS
------------------------------------------------------------ */
-
-.stButton > button[kind="primary"],
-.stDownloadButton > button[kind="primary"] {
-    background-color: var(--espresso);
-    color: var(--white);
-    border: 1px solid var(--espresso);
-    border-radius: 9px;
-    font-weight: 600;
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {
+    background: rgba(255,255,255,0.03);
+    border-radius: 14px;
+    padding: 0.2rem 0.35rem;
 }
 
-.stButton > button[kind="primary"]:hover,
-.stDownloadButton > button[kind="primary"]:hover {
-    background-color: var(--espresso-light);
-    border-color: var(--espresso-light);
-    color: var(--white);
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover {
+    background: rgba(45, 212, 191, 0.12);
 }
 
-/* -----------------------------------------------------------
-   FINAL POLISH
------------------------------------------------------------ */
-
-[data-testid="stAppViewContainer"] a {
-    color: #8E5237;
+[data-testid="stSidebar"] [data-testid="stExpander"] details {
+    border-radius: 14px;
 }
 
-[data-testid="stAppViewContainer"] a:hover {
-    color: var(--espresso);
+[data-testid="stSidebar"] .stSelectbox > div > div,
+[data-testid="stSidebar"] .stNumberInput > div > div > input,
+[data-testid="stSidebar"] .stTextInput > div > div > input,
+[data-testid="stSidebar"] .stDateInput input {
+    background: rgba(255,255,255,0.06) !important;
+    border: 1px solid rgba(255,255,255,0.10) !important;
+    border-radius: 12px !important;
+    color: #ffffff !important;
 }
 
-[data-testid="stAlert"] {
-    border-radius: 10px;
+[data-testid="stSidebar"] div[data-baseweb="select"] > div {
+    background: rgba(255,255,255,0.06) !important;
+    border: 1px solid rgba(255,255,255,0.10) !important;
+    border-radius: 12px !important;
+    color: #ffffff !important;
 }
 
-/* Smaller screen adjustments */
-
-@media (max-width: 768px) {
-    .block-container {
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
-
-    .app-title {
-        font-size: 1.8rem;
-    }
-
-    [data-testid="stMetric"] {
-        padding: 12px;
-        min-height: 100px;
-    }
+[data-testid="stSidebar"] .stRadio > div {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 0.45rem 0.7rem;
 }
 
+/* ===== Titles ===== */
+.app-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+    line-height: 1.1;
+}
+
+.app-subtitle {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-top: -0.1rem;
+    margin-bottom: 1rem;
+}
+
+/* ===== Summary banner ===== */
+.restaurant-summary {
+    background: linear-gradient(135deg, rgba(20,184,166,0.10), rgba(255,255,255,1));
+    border: 1px solid rgba(20,184,166,0.22);
+    border-left: 5px solid var(--teal);
+    border-radius: 16px;
+    padding: 1rem 1.15rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem;
+}
+
+.restaurant-summary strong {
+    color: var(--navy);
+    font-weight: 800;
+}
+
+/* ===== Tabs ===== */
+button[role="tab"] {
+    border: none !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.85rem !important;
+    border-bottom: 3px solid transparent !important;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+button[role="tab"]:hover {
+    color: var(--navy) !important;
+    background: rgba(20,184,166,0.06) !important;
+}
+
+button[role="tab"][aria-selected="true"] {
+    color: var(--navy) !important;
+    border-bottom: 3px solid var(--teal) !important;
+    background: rgba(20,184,166,0.10) !important;
+}
+
+/* ===== Generic section cards ===== */
+.section-card,
+.input-panel,
+.info-card,
+.food-note {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.input-panel {
+    padding: 1rem 1rem 0.75rem 1rem;
+    background: linear-gradient(180deg, #ffffff 0%, #f9fdfd 100%);
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 0.9rem;
+}
+
+/* ===== Metric cards ===== */
+.metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--teal);
+    border-radius: 18px;
+    padding: 1rem 1rem 0.9rem 1rem;
+    min-height: 126px;
+    box-shadow: var(--shadow);
+}
+
+.metric-card.primary {
+    background: linear-gradient(135deg, #0f172a 0%, #16324b 100%);
+    border: none;
+    box-shadow: var(--shadow-strong);
+}
+
+.metric-card.primary .metric-label,
+.metric-card.primary .metric-value,
+.metric-card.primary .metric-subtext {
+    color: #ffffff !important;
+}
+
+.metric-card.secondary {
+    background: linear-gradient(135deg, #ecfeff 0%, #ffffff 100%);
+    border-top: 4px solid var(--teal-bright);
+}
+
+.metric-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.1;
+    margin-bottom: 0.2rem;
+}
+
+.metric-subtext {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.25;
+}
+
+/* ===== Recommended plan heading ===== */
+.plan-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0.5rem 0 0.8rem 0;
+}
+
+/* ===== Food cost note ===== */
+.food-note {
+    padding: 1rem 1.1rem;
+    margin-top: 0.7rem;
+    background: linear-gradient(135deg, rgba(20,184,166,0.08), rgba(255,255,255,1));
+    border-left: 4px solid var(--teal);
+}
+
+.food-note-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 0.35rem;
+}
+
+.food-note-main {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+}
+
+.food-note-sub {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+/* ===== Inputs ===== */
+.stTextInput > div > div > input,
+.stNumberInput > div > div > input,
+.stDateInput input,
+div[data-baseweb="select"] > div {
+    border-radius: 12px !important;
+    border: 1px solid var(--border) !important;
+    background: #ffffff !important;
+    color: var(--text) !important;
+}
+
+.stTextInput > div > div > input:focus,
+.stNumberInput > div > div > input:focus,
+.stDateInput input:focus,
+div[data-baseweb="select"] > div:focus-within {
+    border-color: var(--teal) !important;
+    box-shadow: 0 0 0 2px rgba(20,184,166,0.14) !important;
+}
+
+/* ===== Expanders ===== */
+[data-testid="stExpander"] {
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+[data-testid="stExpander"] summary {
+    background: rgba(20,184,166,0.06);
+    font-weight: 700;
+    color: var(--navy) !important;
+    border-radius: 16px;
+}
+
+[data-testid="stExpander"] summary:hover {
+    background: rgba(20,184,166,0.12);
+}
+
+/* ===== Divider / helper text ===== */
+.helper-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+/* ===== Buttons ===== */
+.stButton > button {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-bright) 100%);
+    color: #06201e !important;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    padding: 0.55rem 1rem;
+    box-shadow: 0 8px 20px rgba(20,184,166,0.18);
+}
+
+.stButton > button:hover {
+    filter: brightness(1.03);
+}
+
+/* ===== Horizontal rules ===== */
+hr {
+    border: none;
+    border-top: 1px solid #e3eef1;
+    margin: 1rem 0;
+}
 </style>
 """, unsafe_allow_html=True)
-
 
 # ---------------------------------------------------------------- header
 
