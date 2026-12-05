@@ -504,9 +504,7 @@ with tab_day:
         p2.metric("Kitchen staff", plan["cooks"])
         p3.metric("Portions to prep", plan["prep"])
         p4.metric("Labor cost", f"${plan['labor_cost']:,.0f}")
-        st.caption(f"Labor is {plan['labor_pct']:.0f}% of expected revenue. "
-                   "Change the ratios in the sidebar to match your restaurant.")
-
+        
         st.divider()
 
         food_col1, food_col2 = st.columns([2, 1])
@@ -524,6 +522,7 @@ with tab_day:
         st.caption(
             f"Includes {assumptions['buffer']}% additional preparation. "
             f"Labor is {plan['labor_pct']:.0f}% of expected revenue."
+            "Change the ratios in the sidebar to match your restaurant."
         )   
 
 # ---------------------------------------------------------------- week ahead
