@@ -847,11 +847,11 @@ with tab_week:
           "Adjust Weekly Forecast Inputs", 
           expanded=False
     ):
-    edited = st.data_editor(
-        pd.DataFrame(defaults), hide_index=True, width="stretch",
-        key=f"week_{store_id}_{DATA_SIG}_{start}",
-        disabled=["Date", "Day"],
-        column_config={
+         edited = st.data_editor(
+            pd.DataFrame(defaults), hide_index=True, width="stretch",
+            key=f"week_{store_id}_{DATA_SIG}_{start}",
+            disabled=["Date", "Day"],
+            column_config={
             "Date": st.column_config.DateColumn(format="ddd MMM D"),
             "Temp °C": st.column_config.NumberColumn(min_value=-10, max_value=40, step=0.5),
             "Rain mm": st.column_config.NumberColumn(min_value=0, max_value=200, step=0.5),
