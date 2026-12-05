@@ -26,109 +26,313 @@ st.set_page_config(page_title="Restaurant Demand Planner", page_icon="🍽️", 
 
 # ---------------------------------------------------------------- header
 
+
+# ============================================================
+# RESTAURANT DEMAND PLANNER - ESPRESSO & CREAM THEME
+# ============================================================
+
 st.markdown("""
 <style>
+
+/* -----------------------------------------------------------
+   COLOR PALETTE
+----------------------------------------------------------- */
+
+:root {
+    --espresso: #392B25;
+    --espresso-light: #59483F;
+    --caramel: #B87955;
+    --cream: #F8F3ED;
+    --latte: #EFE5DA;
+    --white: #FFFFFF;
+    --text-muted: #706157;
+    --border: #E6DCD2;
+}
+
+/* -----------------------------------------------------------
+   MAIN APPLICATION BACKGROUND
+----------------------------------------------------------- */
+
+[data-testid="stAppViewContainer"] {
+    background-color: var(--cream);
+    color: var(--espresso);
+}
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1500px;
+}
+
+/* -----------------------------------------------------------
+   CUSTOM APPLICATION HEADER
+----------------------------------------------------------- */
+
+.app-title {
+    font-size: 2.3rem;
+    font-weight: 750;
+    color: var(--espresso);
+    line-height: 1.2;
+    margin-bottom: 0.3rem;
+}
+
+.app-subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 1.3rem;
+}
+
+/* -----------------------------------------------------------
+   RESTAURANT SUMMARY PANEL
+----------------------------------------------------------- */
+
+.restaurant-summary {
+    background-color: var(--latte);
+    border: 1px solid #DDCEC1;
+    border-left: 4px solid var(--caramel);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 1.5rem;
+    color: var(--espresso);
+    box-shadow: 0 2px 8px rgba(57, 43, 37, 0.04);
+}
+
+.restaurant-summary strong {
+    color: var(--espresso);
+    font-weight: 700;
+}
+
+/* -----------------------------------------------------------
+   SIDEBAR
+----------------------------------------------------------- */
+
+[data-testid="stSidebar"] {
+    background-color: var(--latte);
+    border-right: 1px solid #DDCEC1;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: var(--espresso);
+    font-weight: 700;
+}
+
+[data-testid="stSidebar"] label {
+    color: var(--espresso);
+}
+
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: var(--text-muted);
+}
+
+/* Sidebar expanders */
+
+[data-testid="stSidebar"] [data-testid="stExpander"] {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {
+    color: var(--espresso);
+    font-weight: 600;
+}
+
+/* -----------------------------------------------------------
+   METRIC CARDS
+----------------------------------------------------------- */
+
+[data-testid="stMetric"] {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 3px 12px rgba(57, 43, 37, 0.06);
+    min-height: 112px;
+    transition: box-shadow 0.2s ease;
+}
+
+[data-testid="stMetric"]:hover {
+    box-shadow: 0 6px 18px rgba(57, 43, 37, 0.11);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--espresso);
+    font-weight: 700;
+}
+
+[data-testid="stMetricDelta"] {
+    font-size: 0.78rem;
+}
+
+/* -----------------------------------------------------------
+   SECTION HEADINGS AND TEXT
+----------------------------------------------------------- */
+
+h1, h2, h3, h4 {
+    color: var(--espresso);
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--text-muted);
+}
+
+hr {
+    border-color: var(--border);
+    opacity: 0.8;
+}
+
+/* -----------------------------------------------------------
+   DASHBOARD TABS
+----------------------------------------------------------- */
+
+button[data-baseweb="tab"] {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--espresso);
+    font-weight: 700;
+}
+
+[data-baseweb="tab-highlight"] {
+    background-color: var(--caramel);
+}
+
+[data-baseweb="tab-border"] {
+    background-color: var(--border);
+}
+
+/* -----------------------------------------------------------
+   INPUTS AND FORM CONTROLS
+----------------------------------------------------------- */
+
+[data-testid="stNumberInput"] input,
+[data-testid="stTextInput"] input,
+[data-testid="stDateInput"] input {
+    background-color: var(--white);
+    color: var(--espresso);
+    border-radius: 8px;
+}
+
+[data-baseweb="select"] > div {
+    background-color: var(--white);
+    border-color: var(--border);
+    border-radius: 8px;
+}
+
+[data-baseweb="select"] input {
+    color: var(--espresso);
+}
+
+/* Input focus styling */
+
+[data-testid="stNumberInput"] input:focus,
+[data-testid="stTextInput"] input:focus,
+[data-testid="stDateInput"] input:focus {
+    outline-color: var(--caramel);
+}
+
+/* Sliders */
+
+[data-testid="stSlider"] [role="slider"] {
+    background-color: var(--caramel);
+    border-color: var(--caramel);
+}
+
+/* -----------------------------------------------------------
+   EXPANDABLE CONTENT SECTIONS
+----------------------------------------------------------- */
+
+[data-testid="stExpander"] {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: var(--white);
+}
+
+[data-testid="stExpander"] summary {
+    color: var(--espresso);
+    font-weight: 600;
+}
+
+/* -----------------------------------------------------------
+   TABLES AND DATAFRAMES
+----------------------------------------------------------- */
+
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* -----------------------------------------------------------
+   BUTTONS
+----------------------------------------------------------- */
+
+.stButton > button[kind="primary"],
+.stDownloadButton > button[kind="primary"] {
+    background-color: var(--espresso);
+    color: var(--white);
+    border: 1px solid var(--espresso);
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stDownloadButton > button[kind="primary"]:hover {
+    background-color: var(--espresso-light);
+    border-color: var(--espresso-light);
+    color: var(--white);
+}
+
+/* -----------------------------------------------------------
+   FINAL POLISH
+----------------------------------------------------------- */
+
+[data-testid="stAppViewContainer"] a {
+    color: #8E5237;
+}
+
+[data-testid="stAppViewContainer"] a:hover {
+    color: var(--espresso);
+}
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* Smaller screen adjustments */
+
+@media (max-width: 768px) {
     .block-container {
-        padding-top: 2rem;
-        padding-bottom: 2rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
 
     .app-title {
-        font-size: 2.3rem;
-        font-weight: 700;
-        color: #173B35;
-        margin-bottom: 0.2rem;
-        line-height: 1.2;
+        font-size: 1.8rem;
     }
 
-    .app-subtitle {
-        font-size: 1rem;
-        color: #66736C;
-        margin-bottom: 1.25rem;
+    [data-testid="stMetric"] {
+        padding: 12px;
+        min-height: 100px;
     }
-
-    .restaurant-summary {
-        background-color: #F4F7F4;
-        border: 1px solid #E1E8E1;
-        border-radius: 12px;
-        padding: 16px 20px;
-        margin-bottom: 20px;
-        color: #263D34;
-    }
-
-    /* Forecast metric cards */
-[data-testid="stMetric"] {
-    background-color: #FFFFFF;
-    border: 1px solid #E1E8E1;
-    border-radius: 12px;
-    padding: 16px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
-/* Metric labels */
-[data-testid="stMetricLabel"] {
-    color: #66736C;
-    font-size: 0.9rem;
-}
-
-/* Metric numbers */
-[data-testid="stMetricValue"] {
-    color: #173B35;
-    font-weight: 700;
-}
-
-/* NEW RESTAURANT THEME */
-
-/* Main application background */
-[data-testid="stAppViewContainer"] {
-    background-color: #F7F6F2;
-}
-
-/* Sidebar background */
-[data-testid="stSidebar"] {
-    background-color: #EDF2EC;
-}
-
-/* Main content spacing */
-.block-container {
-    padding-top: 2rem;
-}
-
-/* Restaurant summary */
-.restaurant-summary {
-    background-color: #E5EFE8;
-    border: 1px solid #D5E3D7;
-    border-radius: 12px;
-    color: #173B35;
-}
-
-/* Dashboard metric cards */
-[data-testid="stMetric"] {
-    background-color: #FFFFFF;
-    border: 1px solid #E0E7DE;
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 3px 10px rgba(23, 59, 53, 0.05);
-}
-
-/* Metric labels */
-[data-testid="stMetricLabel"] {
-    color: #68786D;
-}
-
-/* Metric values */
-[data-testid="stMetricValue"] {
-    color: #173B35;
-    font-weight: 700;
-}
-
-/* Forecast tabs - selected underline */
-button[data-baseweb="tab"][aria-selected="true"] {
-    color: #173B35;
-    border-bottom-color: #173B35;
-}
 </style>
 """, unsafe_allow_html=True)
+
 
 # ---------------------------------------------------------------- header
 
