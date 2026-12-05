@@ -450,28 +450,28 @@ with tab_day:
                          "reserve_visitors": reservations, "holiday": is_holiday}])
     f = forecast(store_id, row, assumptions["no_show"]).iloc[0]
     plan = staffing_plan(f.expected, f.high, assumptions)
-    with c1:
+   with c1:
           with st.expander("🌧️ Weather Impact Analysis", expanded=False):
 
             # What-if: how does rain change the forecast, everything else held fixed?
               grid = pd.DataFrame({"precipitation": np.arange(0, 100.1, 2.5)})  # the slider's full range
               grid = grid.assign(visit_date=day, avg_temperature=temp,
                            reserve_visitors=reservations, holiday=is_holiday)
-            g = forecast(store_id, grid, assumptions["no_show"])
-            base = alt.Chart(g).encode(x=alt.X("precipitation:Q", title="Rain (mm)"))
-            band = base.mark_area(color=BAND, opacity=0.6).encode(
+              g = forecast(store_id, grid, assumptions["no_show"])
+              base = alt.Chart(g).encode(x=alt.X("precipitation:Q", title="Rain (mm)"))
+              band = base.mark_area(color=BAND, opacity=0.6).encode(
               y=alt.Y("low:Q", title="Guests"), y2="high:Q")
-            line = base.mark_line(color=BLUE, strokeWidth=2).encode(
+              line = base.mark_line(color=BLUE, strokeWidth=2).encode(
               y="expected:Q",
               tooltip=[alt.Tooltip("precipitation:Q", title="Rain (mm)"),
                        alt.Tooltip("expected:Q", title="Expected guests", format=".0f"),
                        alt.Tooltip("low:Q", title="Low", format=".0f"),
                        alt.Tooltip("high:Q", title="High", format=".0f")])
-            now = alt.Chart(pd.DataFrame({"x": [precip]})).mark_rule(color=MUTED, strokeDash=[4, 4]).encode(x="x:Q")
+              now = alt.Chart(pd.DataFrame({"x": [precip]})).mark_rule(color=MUTED, strokeDash=[4, 4]).encode(x="x:Q")
       
-            st.markdown("##### What if it rains?")
-            st.altair_chart((band + line + now).properties(height=220), width="stretch")
-            st.caption("Expected guests (line) and 80% range (shaded) at different rain levels, "
+              st.markdown("##### What if it rains?")
+              st.altair_chart((band + line + now).properties(height=220), width="stretch")
+              st.caption("Expected guests (line) and 80% range (shaded) at different rain levels, "
                    "with your other inputs held fixed. The dashed line is your current input.")
     with c2:
         st.subheader(f"{DOW_NAMES[day.weekday()]}, {day:%B %d, %Y}")
