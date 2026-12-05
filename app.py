@@ -1117,7 +1117,7 @@ with tab_hist:
 
         by_dow = STORE_DOW[STORE_DOW.air_store_id == store_id].sort_values("dow").copy()
         by_dow["Day"] = by_dow.dow.map(lambda d: DOW_NAMES[d][:3])
-        dchart = alt.Chart(by_dow).mark_bar(color="A2555F", cornerRadiusTopLeft=4, cornerRadiusTopRight=4, size=28).encode(
+        dchart = alt.Chart(by_dow).mark_bar(color="#A2555F", cornerRadiusTopLeft=4, cornerRadiusTopRight=4, size=28).encode(
             x=alt.X("Day:N", sort=[d[:3] for d in DOW_NAMES], title=None, axis=alt.Axis(labelAngle=0)),
             y=alt.Y("store_dow_median:Q", title="Typical guests (median)"),
             tooltip=[alt.Tooltip("Day:N"), alt.Tooltip("store_dow_median:Q", title="Typical guests", format=".0f"),
@@ -1143,7 +1143,7 @@ with tab_hist:
                     x=alt.X("visit_date:T", title=None),
                     y=alt.Y("guests:Q", title="Guests"),
                     color=alt.Color("series:N", title=None, legend=alt.Legend(orient="top"),
-                                    scale=alt.Scale(domain=list(nm.values()), range=["#303030", "#A2555F", "887C75"])),
+                                    scale=alt.Scale(domain=list(nm.values()), range=["#303030", "#A2555F", "#887C75"])),
                     strokeDash=alt.StrokeDash("series:N", legend=None, scale=alt.Scale(
                         domain=list(nm.values()), range=[[1, 0], [1, 0], [5, 4]])),
                     tooltip=[alt.Tooltip("visit_date:T", title="Date"), alt.Tooltip("series:N", title=""),
