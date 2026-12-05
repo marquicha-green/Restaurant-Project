@@ -376,7 +376,7 @@ with st.sidebar:
         HISTORY = pd.concat([HISTORY, c_recent], ignore_index=True)
         store_id = CUSTOM_ID
 
-        with st.expander("Staffing & Financial Assumptions", expanded=False):
+    with st.expander("Staffing & Financial Assumptions", expanded=False):
         st.caption(
             "Rules of thumb that turn the forecast into a plan. "
             "Adjust them for your restaurant."
