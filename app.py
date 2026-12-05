@@ -36,17 +36,6 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.markdown(
-    f'<div class="restaurant-summary">'
-    f'<strong>{store.air_genre_name}</strong> | {store.air_area_name}'
-    f'<p style="margin-top: 8px; margin-bottom: 0;">'
-    f'Typical daily demand: <strong>{store.store_median:.0f} guests</strong> '
-    f'based on {int(store.store_days_open)} days of historical data.'
-    f'</p>'
-    f'</div>',
-    unsafe_allow_html=True
-)
-
 ROOT = Path(__file__).parent
 # Look in model/ first; fall back to the repo root in case the files were uploaded without their folder.
 MODEL_DIR = ROOT / "model" if (ROOT / "model" / "model.joblib").exists() else ROOT
@@ -368,18 +357,13 @@ st.markdown(
 )
 
 st.markdown(
-    f"""
-    <div class="restaurant-summary">
-        <strong>{store.air_genre_name}</strong> |
-        {store.air_area_name}
-
-        <p style="margin-top: 8px; margin-bottom: 0;">
-            Typical daily demand:
-            <strong>{store.store_median:.0f} guests</strong>
-            based on {int(store.store_days_open)} days of historical data.
-        </p>
-    </div>
-    """,
+    f'<div class="restaurant-summary">'
+    f'<strong>{store.air_genre_name}</strong> | {store.air_area_name}'
+    f'<p style="margin-top: 8px; margin-bottom: 0;">'
+    f'Typical daily demand: <strong>{store.store_median:.0f} guests</strong> '
+    f'based on {int(store.store_days_open)} days of historical data.'
+    f'</p>'
+    f'</div>',
     unsafe_allow_html=True
 )
 
