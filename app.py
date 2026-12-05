@@ -768,12 +768,51 @@ with tab_day:
         delta = None
         if not np.isnan(typ["dow_median"]) and typ["dow_median"] > 0:
             delta = f"{(f.expected / typ['dow_median'] - 1):+.0%} vs typical {DOW_NAMES[day.weekday()][:3]}"
-        m1.metric("Expected guests", f"{f.expected:.0f}", delta, delta_color="off")
-        m2.metric("Likely range (80%)", f"{f.low:.0f} – {f.high:.0f}")
-        m3.metric("Already booked", f"{reservations}",
-                  f"{assumptions['no_show']}% no-shows assumed" if assumptions["no_show"] else None,
-                  delta_color="off")
-        m4.metric("Expected revenue", f"${plan['revenue']:,.0f}")
+        
+# ---------------- DAILY FORECAST CARDS ----------------
+
+          with m1:
+              st.markdown(
+                f'<div class="metric-card primary">'
+                f'<div class="metric-label">Expected Guests</div>'
+                f'<div class="metric-value">{f.expected:.0f}</div>'
+                f'<div class="metric-subtext">{delta or "Daily forecast"}</div>'
+                f'</div>',
+                unsafe_allow_html=True
+          )
+      
+          with m2:
+              st.markdown(
+                f'<div class="metric-card secondary">'
+                f'<div class="metric-label">Likely Range (80%)</div>'
+                f'<div class="metric-value">{f.low:.0f} – {f.high:.0f}</div>'
+                f'<div class="metric-subtext">Estimated demand range</div>'
+                f'</div>',
+                unsafe_allow_html=True
+          )
+      
+          with m3:
+              st.markdown(
+                f'<div class="metric-card">'
+                f'<div class="metric-label">Already Booked</div>'
+                f'<div class="metric-value">{reservations}</div>'
+                f'<div class="metric-subtext">'
+                f'{str(assumptions["no_show"]) + "% no-shows assumed" if assumptions["no_show"] else "Advance reservations"}'
+                f'</div>'
+                f'</div>',
+                unsafe_allow_html=True
+          )
+      
+          with m4:
+              st.markdown(
+                  f'<div class="metric-card">'
+                  f'<div class="metric-label">Expected Revenue</div>'
+                  f'<div class="metric-value">${plan["revenue"]:,.0f}</div>'
+                  f'<div class="metric-subtext">Estimated daily sales</div>'
+                  f'</div>',
+                  unsafe_allow_html=True
+    )
+
         if f.raised:
             st.info(f"**Raised to match bookings.** The model alone predicted {f.model_expected:.0f} guests, "
                     f"fewer than the {f.booked_floor:.0f} expected from {reservations} bookings"
