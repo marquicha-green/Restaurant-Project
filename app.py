@@ -324,75 +324,76 @@ with st.sidebar:
             ["Dataset restaurants", "My restaurant (CSV)"],
             horizontal=True
         )
-      
-      CUSTOM_HIST, FLAGGED, EXCLUDED = None, pd.DataFrame(), False
-      if source == "Dataset restaurants":
-        prefs = ["All areas"] + sorted(STORES.prefecture.unique())
-        pref = st.selectbox("Area", prefs)
-        pool = STORES if pref == "All areas" else STORES[STORES.prefecture == pref]
-        genre = st.selectbox("Cuisine", ["All cuisines"] + sorted(pool.air_genre_name.unique()))
-          if genre != "All cuisines":
-            pool = pool[pool.air_genre_name == genre]
-        pool = pool.sort_values("label")
-        store_id = st.selectbox("Restaurant", pool.air_store_id,
-                                format_func=lambda s: STORES.set_index("air_store_id").at[s, "label"])
-        DATA_SIG = "dataset"
-      else:
-        upload = st.file_uploader("Daily history (CSV)", type="csv",
-                                  help="Columns: date, visitors, and optionally reservations, "
-                                       "avg_temperature (°C), precipitation (mm).")
-          if upload is None:
-            st.caption("No file uploaded, so the sample restaurant *Sakura Lane Izakaya* is shown.")
-        # Fingerprint of the data, so every input resets when a different file is loaded.
-        DATA_SIG = hashlib.md5(upload.getvalue()).hexdigest()[:10] if upload is not None else "sample"
-        default_name = Path(upload.name).stem.replace("_", " ").title() if upload else "Sakura Lane Izakaya"
-        name = st.text_input("Restaurant name", default_name)
-        genre = st.selectbox("Closest cuisine", META["genres"],
-                             index=META["genres"].index("Izakaya") if "Izakaya" in META["genres"] else 0)
-        tokyo = [i for i, p in enumerate(META["prefectures"]) if p.startswith("T")]
-        pref = st.selectbox("Area", META["prefectures"], index=tokyo[0] if tokyo else 0)
-          try:
-            CUSTOM_HIST, NOTES = read_restaurant_csv(upload if upload is not None else SAMPLE_CSV)
-          except Exception as exc:
-            st.error(f"Couldn't read that file: {exc}")
-            st.stop()
-          if NOTES["duplicate_dates"]:
-            st.info(f"{NOTES['duplicate_dates']} date(s) appeared on more than one row. They were combined: "
-                    "guests and bookings added together, and the day's weather counted once.")
-          if not NOTES["has_reservations"]:
-            st.info("No reservations column, so bookings start at 0. Enter them in the planner if you have them.")
-        FLAGGED = CUSTOM_HIST[CUSTOM_HIST.flagged]
-          if len(FLAGGED):
-            lines = "\n".join(f"- {r.visit_date:%b %d, %Y}: {r.visitors:,.0f} guests" for r in FLAGGED.head(8).itertuples())
-            st.warning(f"**{len(FLAGGED)} day(s) look unusual** compared with a typical "
-                       f"{NOTES['median']:.0f} guests. Check whether each was a real event or a typo:\n{lines}")
-            EXCLUDED = st.checkbox("Leave these days out of the forecast", value=True, key=f"excl_{DATA_SIG}")
-              if EXCLUDED:
-                CUSTOM_HIST = CUSTOM_HIST[~CUSTOM_HIST.flagged]
-        c_tbl, c_dow, c_wx, c_recent = build_custom_tables(CUSTOM_HIST.drop(columns="flagged"), name, genre, pref)
-        STORES = pd.concat([STORES, c_tbl], ignore_index=True)
-        STORE_DOW = pd.concat([STORE_DOW, c_dow], ignore_index=True)
-        MONTH_WX = pd.concat([MONTH_WX, c_wx], ignore_index=True)
-        HISTORY = pd.concat([HISTORY, c_recent], ignore_index=True)
-        store_id = CUSTOM_ID
+
+        CUSTOM_HIST, FLAGGED, EXCLUDED = None, pd.DataFrame(), False
+
+        if source == "Dataset restaurants":
+            prefs = ["All areas"] + sorted(STORES.prefecture.unique())
+            pref = st.selectbox("Area", prefs)
+            pool = STORES if pref == "All areas" else STORES[STORES.prefecture == pref]
+            genre = st.selectbox("Cuisine", ["All cuisines"] + sorted(pool.air_genre_name.unique()))
+            if genre != "All cuisines":
+                pool = pool[pool.air_genre_name == genre]
+            pool = pool.sort_values("label")
+            store_id = st.selectbox("Restaurant", pool.air_store_id,
+                                    format_func=lambda s: STORES.set_index("air_store_id").at[s, "label"])
+            DATA_SIG = "dataset"
+        else:
+            upload = st.file_uploader("Daily history (CSV)", type="csv",
+                                      help="Columns: date, visitors, and optionally reservations, "
+                                           "avg_temperature (°C), precipitation (mm).")
+            if upload is None:
+                st.caption("No file uploaded, so the sample restaurant *Sakura Lane Izakaya* is shown.")
+            # Fingerprint of the data, so every input resets when a different file is loaded.
+            DATA_SIG = hashlib.md5(upload.getvalue()).hexdigest()[:10] if upload is not None else "sample"
+            default_name = Path(upload.name).stem.replace("_", " ").title() if upload else "Sakura Lane Izakaya"
+            name = st.text_input("Restaurant name", default_name)
+            genre = st.selectbox("Closest cuisine", META["genres"],
+                                 index=META["genres"].index("Izakaya") if "Izakaya" in META["genres"] else 0)
+            tokyo = [i for i, p in enumerate(META["prefectures"]) if p.startswith("T")]
+            pref = st.selectbox("Area", META["prefectures"], index=tokyo[0] if tokyo else 0)
+            try:
+                CUSTOM_HIST, NOTES = read_restaurant_csv(upload if upload is not None else SAMPLE_CSV)
+            except Exception as exc:
+                st.error(f"Couldn't read that file: {exc}")
+                st.stop()
+            if NOTES["duplicate_dates"]:
+                st.info(f"{NOTES['duplicate_dates']} date(s) appeared on more than one row. They were combined: "
+                        "guests and bookings added together, and the day's weather counted once.")
+            if not NOTES["has_reservations"]:
+                st.info("No reservations column, so bookings start at 0. Enter them in the planner if you have them.")
+            FLAGGED = CUSTOM_HIST[CUSTOM_HIST.flagged]
+            if len(FLAGGED):
+                lines = "\n".join(f"- {r.visit_date:%b %d, %Y}: {r.visitors:,.0f} guests" for r in FLAGGED.head(8).itertuples())
+                st.warning(f"**{len(FLAGGED)} day(s) look unusual** compared with a typical "
+                           f"{NOTES['median']:.0f} guests. Check whether each was a real event or a typo:\n{lines}")
+                EXCLUDED = st.checkbox("Leave these days out of the forecast", value=True, key=f"excl_{DATA_SIG}")
+                if EXCLUDED:
+                    CUSTOM_HIST = CUSTOM_HIST[~CUSTOM_HIST.flagged]
+            c_tbl, c_dow, c_wx, c_recent = build_custom_tables(CUSTOM_HIST.drop(columns="flagged"), name, genre, pref)
+            STORES = pd.concat([STORES, c_tbl], ignore_index=True)
+            STORE_DOW = pd.concat([STORE_DOW, c_dow], ignore_index=True)
+            MONTH_WX = pd.concat([MONTH_WX, c_wx], ignore_index=True)
+            HISTORY = pd.concat([HISTORY, c_recent], ignore_index=True)
+            store_id = CUSTOM_ID
 
     with st.expander("Staffing & Financial Assumptions", expanded=False):
         st.caption(
             "Rules of thumb that turn the forecast into a plan. "
             "Adjust them for your restaurant."
         )
-    assumptions = {
-        "plan_busy": st.radio("Staff and prep for", ["Expected demand", "A busy day (top of range)"],
+        assumptions = {
+            "plan_busy": st.radio("Staff and prep for", ["Expected demand", "A busy day (top of range)"],
                               help="Planning for the top of the range costs more in labor but "
                                    "protects service if it's busier than expected.") != "Expected demand",
-        "guests_per_server": st.number_input("Guests one server can handle per shift", 5, 80, 20),
-        "guests_per_cook": st.number_input("Guests one cook can handle per shift", 10, 150, 35),
-        "shift_hours": st.number_input("Shift length (hours)", 2.0, 12.0, 6.0, 0.5),
-        "wage": st.number_input("Hourly wage ($)", 5.0, 60.0, 18.0, 0.5),
-        "avg_check": st.number_input("Average spend per guest ($)", 5.0, 200.0, 28.0, 1.0),
-        "food_cost": st.number_input("Food cost per guest ($)", 1.0, 80.0, 8.5, 0.5),
-        "buffer": st.slider("Extra prep buffer (%)", 0, 40, 10),
-        "no_show": st.slider("Expected no-shows (%)", 0, 50, 0,
+            "guests_per_server": st.number_input("Guests one server can handle per shift", 5, 80, 20),
+            "guests_per_cook": st.number_input("Guests one cook can handle per shift", 10, 150, 35),
+            "shift_hours": st.number_input("Shift length (hours)", 2.0, 12.0, 6.0, 0.5),
+            "wage": st.number_input("Hourly wage ($)", 5.0, 60.0, 18.0, 0.5),
+            "avg_check": st.number_input("Average spend per guest ($)", 5.0, 200.0, 28.0, 1.0),
+            "food_cost": st.number_input("Food cost per guest ($)", 1.0, 80.0, 8.5, 0.5),
+            "buffer": st.slider("Extra prep buffer (%)", 0, 40, 10),
+            "no_show": st.slider("Expected no-shows (%)", 0, 50, 0,
                              help="Share of booked guests you expect not to arrive. The forecast never "
                                   "goes below booked guests minus this allowance."),
     }
