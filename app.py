@@ -367,10 +367,33 @@ with st.sidebar:
 store = STORES.set_index("air_store_id").loc[store_id]
 
 # ---------------------------------------------------------------- header
-st.title("🍽️ Restaurant Demand Planner")
-st.markdown(f"**{store.air_genre_name}** · {store.air_area_name}  \n"
-            f"On a typical day serves about **{store.store_median:.0f} guests** (median) "
-            f"(based on {int(store.store_days_open)} days of history).")
+s# ---------------------------------------------------------------- header
+
+st.markdown(
+    '<div class="app-title">🍽️ Restaurant Demand Planner</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    '<div class="app-subtitle">Forecast smarter. Staff efficiently. Reduce food waste.</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    f"""
+    <div class="restaurant-summary">
+        <strong>{store.air_genre_name}</strong> |
+        {store.air_area_name}
+
+        <p style="margin-top: 8px; margin-bottom: 0;">
+            Typical daily demand:
+            <strong>{store.store_median:.0f} guests</strong>
+            based on {int(store.store_days_open)} days of historical data.
+        </p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
 
 tab_day, tab_week, tab_hist, tab_model, tab_about = st.tabs(
     ["📅 Daily planner", "🗓️ Week ahead", "📈 History", "🔍 Model performance", "ℹ️ About"])
