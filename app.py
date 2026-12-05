@@ -784,8 +784,8 @@ with tab_day:
         if typ["dow_days_open"] < 5:
             st.warning(f"This restaurant rarely opens on {DOW_NAMES[day.weekday()]}s "
                        f"({typ['dow_days_open']} days in the data), so treat this forecast with caution.")
-        m1, m2 = st.columns(2)
-        m3, m4 = st.columns(2)
+        m1, m2 = st.columns(2, gap="medium")
+        m3, m4 = st.columns(2, gap="medium")
         delta = None
         if not np.isnan(typ["dow_median"]) and typ["dow_median"] > 0:
             delta = f"{(f.expected / typ['dow_median'] - 1):+.0%} vs typical {DOW_NAMES[day.weekday()][:3]}"
