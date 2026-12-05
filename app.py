@@ -27,6 +27,78 @@ st.set_page_config(page_title="Restaurant Demand Planner", page_icon="🍽️", 
 # ---------------------------------------------------------------- header
 
 st.markdown("""
+
+/* ================================================
+   CUSTOM FORECAST CARDS — MUTED RED THEME
+================================================ */
+
+/* All four forecast cards */
+.metric-card {
+    background: #FFFFFF;
+    border: 1px solid #DDD6CF;
+    border-radius: 16px;
+    padding: 16px 18px;
+    height: 118px;
+    min-height: 118px;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 14px rgba(31, 31, 31, 0.06);
+    overflow: hidden;
+}
+
+/* Expected Guests — featured card */
+.metric-card.primary {
+    background: #A2555F;
+    border: 1px solid #A2555F;
+}
+
+/* Likely Range — subtle blush */
+.metric-card.secondary {
+    background: #F7ECEE;
+    border: 1px solid #E6CFD3;
+}
+
+/* Card label */
+.metric-label {
+    color: #6A655F;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* Card number */
+.metric-value {
+    color: #1F1F1F;
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 3px;
+    white-space: nowrap;
+}
+
+/* Supporting information */
+.metric-subtext {
+    color: #6A655F;
+    font-size: 0.75rem;
+    line-height: 1.25;
+}
+
+/* White text on featured card */
+.metric-card.primary .metric-label,
+.metric-card.primary .metric-value,
+.metric-card.primary .metric-subtext {
+    color: #FFFFFF !important;
+}
+
+/* Responsive sizing */
+@media (max-width: 768px) {
+    .metric-card {
+        height: auto;
+        min-height: 118px;
+        padding: 12px 14px;
+    }
+}
+
 <style>
 :root {
     --bg-main: #F8F6F3;
