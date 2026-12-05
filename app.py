@@ -510,7 +510,7 @@ with tab_day:
 
         st.markdown("### 📋 Management Recommendation")
 
-                with st.container(border=True):
+        with st.container(border=True):
 
             st.markdown("#### 📋 Management Recommendation")
 
