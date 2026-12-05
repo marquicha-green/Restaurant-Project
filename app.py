@@ -868,36 +868,139 @@ with tab_week:
     t3.metric("Labor cost", f"${wk.labor_cost.sum():,.0f}")
     t4.metric("Food cost (planned prep)", f"${wk.food_cost.sum():,.0f}")
 
-    order = list(wk["Day"])
-    bars = alt.Chart(wk).mark_bar(color=BLUE, cornerRadiusTopLeft=4, cornerRadiusTopRight=4, size=28).encode(
-        x=alt.X("Day:N", sort=order, title=None, axis=alt.Axis(labelAngle=0)),
-        y=alt.Y("expected:Q", title="Guests"),
-        tooltip=[alt.Tooltip("Day:N"),
-                 alt.Tooltip("expected:Q", title="Expected guests", format=".0f"),
-                 alt.Tooltip("low:Q", title="Low", format=".0f"),
-                 alt.Tooltip("high:Q", title="High", format=".0f"),
-                 alt.Tooltip("servers:Q", title="Servers"),
-                 alt.Tooltip("cooks:Q", title="Kitchen staff")])
-    whiskers = alt.Chart(wk).mark_rule(color=INK, strokeWidth=1.5).encode(
-        x=alt.X("Day:N", sort=order), y="low:Q", y2="high:Q")
-    st.altair_chart((bars + whiskers).properties(height=300), width="stretch")
-    st.caption("Bars show expected guests; the black lines show the 80% likely range.")
+# ============================================================
+# WEEK AHEAD - DEMAND FORECAST
+# Muted Red Line Chart with 80% Likely Range
+# ============================================================
 
-    wk["Booked"] = edited["Reservations"].values
-    wk["Note"] = np.where(wk["raised"], "Raised to bookings", "")
-    if wk["raised"].any():
-        st.info("Some days were **raised to match bookings**: the model predicted fewer guests than were "
-                "already booked, so those days plan for at least the booked guests.")
-    show = wk[["Day", "Booked", "expected", "low", "high", "servers", "cooks", "prep", "labor_cost", "food_cost",
-               "Note"]].rename(
-        columns={"expected": "Expected", "low": "Low", "high": "High", "servers": "Servers",
-                 "cooks": "Kitchen", "prep": "Prep portions", "labor_cost": "Labor $", "food_cost": "Food $"})
-    st.dataframe(show.round(0), hide_index=True, width="stretch",
-                 column_config={"Labor $": st.column_config.NumberColumn(format="$%d"),
-                                "Food $": st.column_config.NumberColumn(format="$%d")})
-    st.download_button("Download this week's plan (CSV)", show.round(1).to_csv(index=False),
-                       key=f"dl_{store_id}_{DATA_SIG}_{start}",
-                       file_name=f"plan_{start}.csv", mime="text/csv")
+  st.markdown("#### Weekly Guest Demand Forecast")
+  
+  st.caption(
+      "Explore expected customer demand over the next seven days "
+      "and the uncertainty surrounding each forecast."
+  )
+  
+      # Keep the days in chronological order
+      order = list(wk["Day"])
+      
+      # Colors matching the restaurant dashboard
+      FORECAST_RED = "#A2555F"
+      FORECAST_DARK = "#8F4450"
+      RANGE_BLUSH = "#E9C9CE"
+      CHART_TEXT = "#6A655F"
+      
+      # Shared horizontal axis
+      x_axis = alt.X(
+          "Day:N",
+          sort=order,
+          title=None,
+          axis=alt.Axis(
+              labelAngle=0,
+              labelColor=CHART_TEXT,
+              labelFontSize=12,
+              ticks=False,
+              domain=False
+          )
+      )
+      
+      # 1. Shaded 80% likely range
+      range_band = alt.Chart(wk).mark_area(
+          color=RANGE_BLUSH,
+          opacity=0.45
+      ).encode(
+          x=x_axis,
+          y=alt.Y(
+              "low:Q",
+              title="Expected Guests",
+              scale=alt.Scale(zero=True)
+          ),
+          y2="high:Q"
+      )
+      
+      # 2. Expected guest forecast line
+      forecast_line = alt.Chart(wk).mark_line(
+          color=FORECAST_RED,
+          strokeWidth=3,
+          point=False
+      ).encode(
+          x=x_axis,
+          y=alt.Y(
+              "expected:Q",
+              title="Expected Guests",
+              scale=alt.Scale(zero=True)
+          )
+      )
+      
+      # 3. Interactive points with hover details
+      forecast_points = alt.Chart(wk).mark_circle(
+          color=FORECAST_DARK,
+          size=95,
+          opacity=1
+      ).encode(
+          x=x_axis,
+          y=alt.Y(
+              "expected:Q",
+              scale=alt.Scale(zero=True)
+          ),
+          tooltip=[
+              alt.Tooltip("Day:N", title="Date"),
+              alt.Tooltip(
+                  "expected:Q",
+                  title="Expected Guests",
+                  format=".0f"
+              ),
+              alt.Tooltip(
+                  "low:Q",
+                  title="Low Estimate",
+                  format=".0f"
+              ),
+              alt.Tooltip(
+                  "high:Q",
+                  title="High Estimate",
+                  format=".0f"
+              ),
+              alt.Tooltip("servers:Q", title="Servers"),
+              alt.Tooltip("cooks:Q", title="Kitchen Staff"),
+              alt.Tooltip("prep:Q", title="Portions to Prep"),
+              alt.Tooltip(
+                  "labor_cost:Q",
+                  title="Labor Cost",
+                  format="$,.0f"
+              ),
+              alt.Tooltip(
+                  "food_cost:Q",
+                  title="Food Cost",
+                  format="$,.2f"
+              )
+          ]
+      )
+      
+      # 4. Combine the shaded range, line, and points
+      weekly_chart = (
+          range_band + forecast_line + forecast_points
+      ).properties(
+          height=300,
+          background="#FFFFFF"
+      ).configure_view(
+          stroke=None
+      ).configure_axis(
+          gridColor="#E9E4E1",
+          gridOpacity=0.65,
+          labelColor=CHART_TEXT,
+          titleColor=CHART_TEXT
+      )
+      
+      # 5. Display the chart
+      st.altair_chart(
+          weekly_chart,
+          width="stretch"
+      )
+      
+      st.caption(
+          "The muted-red line shows expected guests. "
+          "The shaded area represents the 80% likely range. "
+          "Hover over any point for staffing and cost details."
+      )
 
 # ---------------------------------------------------------------- history
 with tab_hist:
