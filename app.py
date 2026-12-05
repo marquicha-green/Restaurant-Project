@@ -525,8 +525,7 @@ with tab_day:
         st.caption(
             f"Includes {assumptions['buffer']}% additional preparation. "
             f"Labor is {plan['labor_pct']:.0f}% of expected revenue."
-        )
-)     
+        )   
 
 # ---------------------------------------------------------------- week ahead
 with tab_week:
