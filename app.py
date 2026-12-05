@@ -55,6 +55,27 @@ st.markdown("""
         margin-bottom: 20px;
         color: #263D34;
     }
+
+    /* Forecast metric cards */
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #E1E8E1;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Metric labels */
+[data-testid="stMetricLabel"] {
+    color: #66736C;
+    font-size: 0.9rem;
+}
+
+/* Metric numbers */
+[data-testid="stMetricValue"] {
+    color: #173B35;
+    font-weight: 700;
+}
 </style>
 """, unsafe_allow_html=True)
 
