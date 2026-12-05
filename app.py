@@ -27,6 +27,28 @@ st.set_page_config(page_title="Restaurant Demand Planner", page_icon="🍽️", 
 # ---------------------------------------------------------------- header
 
 st.markdown("""
+
+/* Recommended Plan — native Streamlit metrics */
+[data-testid="stMetric"] {
+    background: #FFFFFF !important;
+    border: 1px solid #DCE7ED !important;
+    border-radius: 14px !important;
+    padding: 16px 18px !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07);
+    min-height: 108px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #64748B !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+[data-testid="stMetricValue"] {
+    color: #14213D !important;
+    font-weight: 700;
+}
+
 <style>
 :root {
     --bg-main: #f4fbfb;
