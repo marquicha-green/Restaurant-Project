@@ -445,7 +445,8 @@ with tab_day:
         if typ["dow_days_open"] < 5:
             st.warning(f"This restaurant rarely opens on {DOW_NAMES[day.weekday()]}s "
                        f"({typ['dow_days_open']} days in the data), so treat this forecast with caution.")
-        m1, m2, m3, m4 = st.columns(4)
+        m1, m2 = st.columns(2)
+        m3, m4 = st.columns(2)
         delta = None
         if not np.isnan(typ["dow_median"]) and typ["dow_median"] > 0:
             delta = f"{(f.expected / typ['dow_median'] - 1):+.0%} vs typical {DOW_NAMES[day.weekday()][:3]}"
@@ -464,7 +465,8 @@ with tab_day:
                       "on top of them are a rough estimate.")
 
         st.markdown(f"##### Recommended plan · for **{plan['plan_for']:.0f} guests**")
-        p1, p2, p3, p4 = st.columns(4)
+        p1, p2 = st.columns(2)
+        p3, p4 = st.columns(2)
         p1.metric("Servers", plan["servers"])
         p2.metric("Kitchen staff", plan["cooks"])
         p3.metric("Portions to prep", plan["prep"])
