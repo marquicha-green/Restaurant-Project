@@ -508,8 +508,6 @@ with tab_day:
                    f"Food cost for planned prep: ${plan['food_cost']:,.0f}. "
                    "Change the ratios in the sidebar to match your restaurant.")
 
-        st.markdown("### 📋 Management Recommendation")
-
         with st.container(border=True):
 
             st.markdown("#### 📋 Management Recommendation")
