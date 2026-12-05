@@ -771,7 +771,7 @@ with tab_day:
         
 # ---------------- DAILY FORECAST CARDS ----------------
 
-          with m1:
+           with m1:
               st.markdown(
                 f'<div class="metric-card primary">'
                 f'<div class="metric-label">Expected Guests</div>'
@@ -781,7 +781,7 @@ with tab_day:
                 unsafe_allow_html=True
           )
       
-          with m2:
+           with m2:
               st.markdown(
                 f'<div class="metric-card secondary">'
                 f'<div class="metric-label">Likely Range (80%)</div>'
@@ -791,7 +791,7 @@ with tab_day:
                 unsafe_allow_html=True
           )
       
-          with m3:
+           with m3:
               st.markdown(
                 f'<div class="metric-card">'
                 f'<div class="metric-label">Already Booked</div>'
@@ -803,7 +803,7 @@ with tab_day:
                 unsafe_allow_html=True
           )
       
-          with m4:
+           with m4:
               st.markdown(
                   f'<div class="metric-card">'
                   f'<div class="metric-label">Expected Revenue</div>'
