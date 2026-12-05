@@ -510,17 +510,34 @@ with tab_day:
 
         st.markdown("### 📋 Management Recommendation")
 
-        st.markdown(
-            f"Based on the forecast of **{f.expected:.0f} expected guests**, "
-            f"we recommend scheduling **{plan['servers']} servers** "
-            f"and **{plan['cooks']} kitchen staff**, while preparing "
-            f"approximately **{plan['prep']} portions**.\n\n"
-            f"Estimated labor cost is **${plan['labor_cost']:,.0f}**, "
-            f"with an estimated food preparation cost of "
-            f"**${plan['food_cost']:,.0f}**.\n\n"
-            "These recommendations are based on the restaurant's "
-            "planning assumptions. Review the high-demand scenario "
-            "before finalizing staffing and inventory."
+                with st.container(border=True):
+
+            st.markdown("#### 📋 Management Recommendation")
+
+            st.markdown(
+                f"Based on **{f.expected:.0f} expected guests**, "
+                f"schedule **{plan['servers']} servers** and "
+                f"**{plan['cooks']} kitchen staff**, "
+                f"and prepare approximately **{plan['prep']} portions**."
+            )
+
+            st.divider()
+
+            cost1, cost2 = st.columns(2)
+
+            with cost1:
+                st.caption("Estimated Labor Cost")
+                st.markdown(f"**${plan['labor_cost']:,.0f}**")
+
+            with cost2:
+                st.caption("Estimated Food Cost")
+                st.markdown(f"**${plan['food_cost']:,.0f}**")
+
+            st.caption(
+                "Review the high-demand scenario before finalizing "
+                "staffing and inventory. Estimates are based on "
+                "your planning assumptions."
+            )
         )
 
 # ---------------------------------------------------------------- week ahead
