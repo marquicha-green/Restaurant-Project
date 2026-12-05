@@ -27,7 +27,7 @@ st.set_page_config(page_title="Restaurant Demand Planner", page_icon="🍽️", 
 # ---------------------------------------------------------------- header
 
 st.markdown("""
-
+<style>
 /* Recommended Plan — native Streamlit metrics */
 [data-testid="stMetric"] {
     background: #FFFFFF !important;
@@ -49,7 +49,6 @@ st.markdown("""
     font-weight: 700;
 }
 
-<style>
 :root {
     --bg-main: #f4fbfb;
     --bg-soft: #eef7f8;
