@@ -316,8 +316,15 @@ def backtest_custom(hist: pd.DataFrame, weeks: int = 6) -> dict:
 
 # ---------------------------------------------------------------- sidebar
 with st.sidebar:
-    st.header("Restaurant")
-    source = st.radio("Data source", ["Dataset restaurants", "My restaurant (CSV)"], horizontal=True)
+    st.header("Restaurant Settings")
+
+    with st.expander("Restaurant Selection", expanded=True):
+        source = st.radio(
+            "Data source",
+            ["Dataset restaurants", "My restaurant (CSV)"],
+            horizontal=True
+        )
+      
     CUSTOM_HIST, FLAGGED, EXCLUDED = None, pd.DataFrame(), False
     if source == "Dataset restaurants":
         prefs = ["All areas"] + sorted(STORES.prefecture.unique())
@@ -369,8 +376,11 @@ with st.sidebar:
         HISTORY = pd.concat([HISTORY, c_recent], ignore_index=True)
         store_id = CUSTOM_ID
 
-    st.header("Planning assumptions")
-    st.caption("Rules of thumb that turn the forecast into a plan. Adjust them for your restaurant.")
+        with st.expander("Staffing & Financial Assumptions", expanded=False):
+        st.caption(
+            "Rules of thumb that turn the forecast into a plan. "
+            "Adjust them for your restaurant."
+        )
     assumptions = {
         "plan_busy": st.radio("Staff and prep for", ["Expected demand", "A busy day (top of range)"],
                               help="Planning for the top of the range costs more in labor but "
