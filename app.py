@@ -1002,22 +1002,29 @@ with tab_week:
           "Hover over any point for staffing and cost details."
       )
   
-    # ============================================================
-    # WEEK AHEAD - SEVEN DAY PLANNING TABLE
-    # ============================================================
+  
+    # Add reservations and notes to weekly results
+    wk["Booked"] = edited["Reservations"].values
 
-    st.markdown("#### Seven-Day Planning Details")
-
-    st.caption(
-        "Review daily demand forecasts, reservations, "
-        "recommended staffing, preparation quantities, "
-        "and estimated operating costs."
+    wk["Note"] = np.where(
+        wk["raised"],
+        "Raised to bookings",
+        ""
     )
 
-    display_week = wk[
+    if wk["raised"].any():
+        st.info(
+            "Some days were raised to match bookings: "
+            "the model predicted fewer guests than were "
+            "already booked, so those days plan for at "
+            "least the booked guests."
+        )
+
+    # Create seven-day planning table
+    show = wk[
         [
             "Day",
-            "booked",
+            "Booked",
             "expected",
             "low",
             "high",
@@ -1025,47 +1032,43 @@ with tab_week:
             "cooks",
             "prep",
             "labor_cost",
-            "food_cost"
+            "food_cost",
+            "Note"
         ]
-    ].copy()
-
-    display_week.columns = [
-        "Day",
-        "Booked",
-        "Expected",
-        "Low",
-        "High",
-        "Servers",
-        "Kitchen",
-        "Prep Portions",
-        "Labor $",
-        "Food $"
-    ]
+    ].rename(
+        columns={
+            "expected": "Expected",
+            "low": "Low",
+            "high": "High",
+            "servers": "Servers",
+            "cooks": "Kitchen",
+            "prep": "Prep portions",
+            "labor_cost": "Labor $",
+            "food_cost": "Food $"
+        }
+    )
 
     st.dataframe(
-        display_week,
-        use_container_width=True,
+        show.round(0),
         hide_index=True,
+        width="stretch",
         column_config={
             "Labor $": st.column_config.NumberColumn(
-                "Labor $",
-                format="$%.0f"
+                format="$%d"
             ),
             "Food $": st.column_config.NumberColumn(
-                "Food $",
-                format="$%.0f"
+                format="$%d"
             )
         }
     )
 
     st.download_button(
         "Download This Week's Plan (CSV)",
-        data=display_week.to_csv(index=False),
-        file_name="restaurant_weekly_plan.csv",
+        show.round(1).to_csv(index=False),
+        key=f"dl_{store_id}_{DATA_SIG}_{start}",
+        file_name=f"plan_{start}.csv",
         mime="text/csv"
     )
-
-
 
 # ---------------------------------------------------------------- history
 with tab_hist:
