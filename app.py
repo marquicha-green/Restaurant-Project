@@ -508,17 +508,24 @@ with tab_day:
                    f"Food cost for planned prep: ${plan['food_cost']:,.0f}. "
                    "Change the ratios in the sidebar to match your restaurant.")
 
-        st.markdown("**Estimated Food Preparation Cost**")
+        st.divider()
 
-        st.markdown(
-          f"**${plan['food_cost']:,.2f}** — "
-          f"{plan['prep']} portions × "
-          f"${assumptions['food_cost']:.2f} per portion"
-)
+        food_col1, food_col2 = st.columns([2, 1])
+
+        with food_col1:
+            st.markdown("**Estimated Food Preparation Cost**")
+            st.caption(
+                f"{plan['prep']} portions × "
+                f"${assumptions['food_cost']:.2f} per portion"
+            )
+
+        with food_col2:
+            st.markdown(f"### ${plan['food_cost']:,.2f}")
 
         st.caption(
-          f"Includes a {assumptions['buffer']}% preparation buffer. "
-          f"Labor represents {plan['labor_pct']:.0f}% of expected revenue."
+            f"Includes {assumptions['buffer']}% additional preparation. "
+            f"Labor is {plan['labor_pct']:.0f}% of expected revenue."
+        )
 )     
 
 # ---------------------------------------------------------------- week ahead
