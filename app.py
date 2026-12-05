@@ -843,6 +843,10 @@ with tab_week:
                          "Reservations": t["reservations"]})
     st.markdown("Start from typical conditions for this restaurant, then **edit any cell** "
                 "with the latest weather forecast or bookings.")
+    with st.expander(
+          "Adjust Weekly Forecast Inputs", 
+          expanded=False
+    ):
     edited = st.data_editor(
         pd.DataFrame(defaults), hide_index=True, width="stretch",
         key=f"week_{store_id}_{DATA_SIG}_{start}",
