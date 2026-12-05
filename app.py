@@ -450,7 +450,28 @@ with tab_day:
                          "reserve_visitors": reservations, "holiday": is_holiday}])
     f = forecast(store_id, row, assumptions["no_show"]).iloc[0]
     plan = staffing_plan(f.expected, f.high, assumptions)
+   with c1:
+        with st.expander("🌧️ Weather Impact Analysis", expanded=False):
 
+            # What-if: how does rain change the forecast, everything else held fixed?
+        grid = pd.DataFrame({"precipitation": np.arange(0, 100.1, 2.5)})  # the slider's full range
+        grid = grid.assign(visit_date=day, avg_temperature=temp,
+                           reserve_visitors=reservations, holiday=is_holiday)
+        g = forecast(store_id, grid, assumptions["no_show"])
+        base = alt.Chart(g).encode(x=alt.X("precipitation:Q", title="Rain (mm)"))
+        band = base.mark_area(color=BAND, opacity=0.6).encode(
+            y=alt.Y("low:Q", title="Guests"), y2="high:Q")
+        line = base.mark_line(color=BLUE, strokeWidth=2).encode(
+            y="expected:Q",
+            tooltip=[alt.Tooltip("precipitation:Q", title="Rain (mm)"),
+                     alt.Tooltip("expected:Q", title="Expected guests", format=".0f"),
+                     alt.Tooltip("low:Q", title="Low", format=".0f"),
+                     alt.Tooltip("high:Q", title="High", format=".0f")])
+        now = alt.Chart(pd.DataFrame({"x": [precip]})).mark_rule(color=MUTED, strokeDash=[4, 4]).encode(x="x:Q")
+        st.markdown("##### What if it rains?")
+        st.altair_chart((band + line + now).properties(height=220), width="stretch")
+        st.caption("Expected guests (line) and 80% range (shaded) at different rain levels, "
+                   "with your other inputs held fixed. The dashed line is your current input.")
     with c2:
         st.subheader(f"{DOW_NAMES[day.weekday()]}, {day:%B %d, %Y}")
         if typ["dow_days_open"] < 5:
@@ -475,7 +496,7 @@ with tab_day:
                       "This restaurant rarely had this many advance bookings in its history, so walk-ins "
                       "on top of them are a rough estimate.")
 
-        st.markdown(f"##### Recommended plan · for **{plan['plan_for']:.0f} guests**")
+        st.markdown(f"##### Recommended Plan · For **{plan['plan_for']:.0f} guests**")
         p1, p2 = st.columns(2)
         p3, p4 = st.columns(2)
         p1.metric("Servers", plan["servers"])
@@ -486,25 +507,20 @@ with tab_day:
                    f"Food cost for planned prep: ${plan['food_cost']:,.0f}. "
                    "Change the ratios in the sidebar to match your restaurant.")
 
-        # What-if: how does rain change the forecast, everything else held fixed?
-        grid = pd.DataFrame({"precipitation": np.arange(0, 100.1, 2.5)})  # the slider's full range
-        grid = grid.assign(visit_date=day, avg_temperature=temp,
-                           reserve_visitors=reservations, holiday=is_holiday)
-        g = forecast(store_id, grid, assumptions["no_show"])
-        base = alt.Chart(g).encode(x=alt.X("precipitation:Q", title="Rain (mm)"))
-        band = base.mark_area(color=BAND, opacity=0.6).encode(
-            y=alt.Y("low:Q", title="Guests"), y2="high:Q")
-        line = base.mark_line(color=BLUE, strokeWidth=2).encode(
-            y="expected:Q",
-            tooltip=[alt.Tooltip("precipitation:Q", title="Rain (mm)"),
-                     alt.Tooltip("expected:Q", title="Expected guests", format=".0f"),
-                     alt.Tooltip("low:Q", title="Low", format=".0f"),
-                     alt.Tooltip("high:Q", title="High", format=".0f")])
-        now = alt.Chart(pd.DataFrame({"x": [precip]})).mark_rule(color=MUTED, strokeDash=[4, 4]).encode(x="x:Q")
-        st.markdown("##### What if it rains?")
-        st.altair_chart((band + line + now).properties(height=220), width="stretch")
-        st.caption("Expected guests (line) and 80% range (shaded) at different rain levels, "
-                   "with your other inputs held fixed. The dashed line is your current input.")
+        st.markdown("### 📋 Management Recommendation")
+
+        st.markdown(
+            f"Based on the forecast of **{f.expected:.0f} expected guests**, "
+            f"we recommend scheduling **{plan['servers']} servers** "
+            f"and **{plan['cooks']} kitchen staff**, while preparing "
+            f"approximately **{plan['prep']} portions**.\n\n"
+            f"Estimated labor cost is **${plan['labor_cost']:,.0f}**, "
+            f"with an estimated food preparation cost of "
+            f"**${plan['food_cost']:,.0f}**.\n\n"
+            "These recommendations are based on the restaurant's "
+            "planning assumptions. Review the high-demand scenario "
+            "before finalizing staffing and inventory."
+        )
 
 # ---------------------------------------------------------------- week ahead
 with tab_week:
