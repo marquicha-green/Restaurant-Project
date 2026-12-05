@@ -367,7 +367,7 @@ with st.sidebar:
 store = STORES.set_index("air_store_id").loc[store_id]
 
 # ---------------------------------------------------------------- header
-s# ---------------------------------------------------------------- header
+# ---------------------------------------------------------------- header
 
 st.markdown(
     '<div class="app-title">🍽️ Restaurant Demand Planner</div>',
