@@ -1085,8 +1085,8 @@ with tab_hist:
     else:
         long = h.melt(id_vars="visit_date", value_vars=["visitors", "reserve_visitors"],
                       var_name="series", value_name="guests")
-        long["series"] = long["series"].map({"visitors": "Guests Served",
-                                             "reserve_visitors": "Advance Reservations"})
+        long["series"] = long["series"].map({"visitors": "Guests served",
+                                             "reserve_visitors": "Booked in advance"})
         chart = alt.Chart(long).mark_line(strokeWidth=2, point=alt.OverlayMarkDef(size=20)).encode(
             x=alt.X("visit_date:T", title=None),
             y=alt.Y("guests:Q", title="Guests"),
