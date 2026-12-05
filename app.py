@@ -26,364 +26,567 @@ st.set_page_config(page_title="Restaurant Demand Planner", page_icon="🍽️", 
 
 # ---------------------------------------------------------------- header
 
+
+# ============================================================
+# RESTAURANT DEMAND PLANNER
+# COMPLETE DASHBOARD STYLE — ORANGE, NAVY & TEAL
+# ============================================================
+
 st.markdown("""
 <style>
-/* Recommended Plan — native Streamlit metrics */
-[data-testid="stMetric"] {
-    background: #FFFFFF !important;
-    border: 1px solid #DCE7ED !important;
-    border-radius: 14px !important;
-    padding: 16px 18px !important;
-    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07);
-    min-height: 108px;
-}
 
-[data-testid="stMetricLabel"] {
-    color: #64748B !important;
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-[data-testid="stMetricValue"] {
-    color: #14213D !important;
-    font-weight: 700;
-}
+/* ============================================================
+   1. COLOR PALETTE
+============================================================ */
 
 :root {
-    --bg-main: #f4fbfb;
-    --bg-soft: #eef7f8;
-    --surface: #ffffff;
-    --surface-2: #f8fcfc;
+    --navy: #14213D;
+    --navy-light: #173B5B;
 
-    --navy: #0f172a;
-    --navy-2: #132238;
-    --navy-3: #1e293b;
+    --orange: #D65A2C;
+    --orange-dark: #B94720;
+    --orange-soft: #FFF1E9;
 
-    --teal: #14b8a6;
-    --teal-bright: #2dd4bf;
-    --teal-soft: #ccfbf1;
-    --teal-faint: #ecfeff;
+    --teal: #14B8A6;
+    --teal-light: #F0FBFA;
+    --teal-border: #BDE8E1;
 
-    --text: #0f172a;
-    --muted: #64748b;
-    --border: #d9e6ea;
+    --white: #FFFFFF;
+    --background: #F4FAFB;
 
-    --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-    --shadow-strong: 0 14px 36px rgba(15, 23, 42, 0.18);
+    --text: #14213D;
+    --muted: #64748B;
+    --border: #DCE7ED;
+
+    --card-shadow: 0 3px 12px rgba(15, 23, 42, 0.07);
 }
 
-/* ===== App background ===== */
-.stApp {
-    background: linear-gradient(180deg, var(--bg-main) 0%, var(--bg-soft) 100%);
+
+/* ============================================================
+   2. MAIN APPLICATION BACKGROUND
+============================================================ */
+
+.stApp,
+[data-testid="stAppViewContainer"] {
+    background: var(--background);
     color: var(--text);
 }
 
 .block-container {
-    max-width: 1320px;
-    padding-top: 1.25rem;
+    max-width: 1400px;
+    padding-top: 1.5rem;
     padding-bottom: 2rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
 }
 
-/* ===== Sidebar ===== */
-[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0b1324 0%, #102033 55%, #0f172a 100%);
-    border-right: 1px solid rgba(45, 212, 191, 0.18);
-}
 
-[data-testid="stSidebar"] * {
-    color: #e8f7f6 !important;
-}
+/* ============================================================
+   3. APPLICATION HEADER
+============================================================ */
 
-[data-testid="stSidebar"] .stMarkdown p,
-[data-testid="stSidebar"] label,
-[data-testid="stSidebar"] span {
-    color: #e8f7f6 !important;
-}
-
-[data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2,
-[data-testid="stSidebar"] h3 {
-    color: #ffffff !important;
-    font-weight: 700;
-}
-
-[data-testid="stSidebar"] [data-testid="stExpander"] {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 14px;
-    margin-bottom: 0.8rem;
-    overflow: hidden;
-}
-
-[data-testid="stSidebar"] [data-testid="stExpander"] summary {
-    background: rgba(255,255,255,0.03);
-    border-radius: 14px;
-    padding: 0.2rem 0.35rem;
-}
-
-[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover {
-    background: rgba(45, 212, 191, 0.12);
-}
-
-[data-testid="stSidebar"] [data-testid="stExpander"] details {
-    border-radius: 14px;
-}
-
-[data-testid="stSidebar"] .stSelectbox > div > div,
-[data-testid="stSidebar"] .stNumberInput > div > div > input,
-[data-testid="stSidebar"] .stTextInput > div > div > input,
-[data-testid="stSidebar"] .stDateInput input {
-    background: rgba(255,255,255,0.06) !important;
-    border: 1px solid rgba(255,255,255,0.10) !important;
-    border-radius: 12px !important;
-    color: #ffffff !important;
-}
-
-[data-testid="stSidebar"] div[data-baseweb="select"] > div {
-    background: rgba(255,255,255,0.06) !important;
-    border: 1px solid rgba(255,255,255,0.10) !important;
-    border-radius: 12px !important;
-    color: #ffffff !important;
-}
-
-[data-testid="stSidebar"] .stRadio > div {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 12px;
-    padding: 0.45rem 0.7rem;
-}
-
-/* ===== Titles ===== */
 .app-title {
     font-size: 2.2rem;
     font-weight: 800;
     color: var(--navy);
-    margin-bottom: 0.2rem;
-    line-height: 1.1;
+    line-height: 1.2;
+    margin-bottom: 0.25rem;
 }
 
 .app-subtitle {
     font-size: 1rem;
     color: var(--muted);
-    margin-top: -0.1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.2rem;
 }
 
-/* ===== Summary banner ===== */
+
+/* ============================================================
+   4. RESTAURANT SUMMARY PANEL
+============================================================ */
+
 .restaurant-summary {
-    background: linear-gradient(135deg, rgba(20,184,166,0.10), rgba(255,255,255,1));
-    border: 1px solid rgba(20,184,166,0.22);
-    border-left: 5px solid var(--teal);
-    border-radius: 16px;
-    padding: 1rem 1.15rem;
-    box-shadow: var(--shadow);
-    margin-bottom: 1rem;
+    background: linear-gradient(
+        135deg,
+        #E5FAF6 0%,
+        #FFFFFF 100%
+    );
+
+    border: 1px solid var(--teal-border);
+    border-left: 4px solid var(--teal);
+
+    border-radius: 14px;
+
+    padding: 16px 20px;
+    margin-bottom: 20px;
+
+    color: var(--navy);
+
+    box-shadow: var(--card-shadow);
 }
 
 .restaurant-summary strong {
     color: var(--navy);
-    font-weight: 800;
+    font-weight: 700;
 }
 
-/* ===== Tabs ===== */
-button[role="tab"] {
-    border: none !important;
-    background: transparent !important;
-    color: var(--muted) !important;
-    font-weight: 600 !important;
-    padding: 0.5rem 0.85rem !important;
-    border-bottom: 3px solid transparent !important;
-    border-radius: 10px 10px 0 0 !important;
+
+/* ============================================================
+   5. RESTAURANT SETTINGS SIDEBAR
+============================================================ */
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(
+        180deg,
+        #D65A2C 0%,
+        #CD5327 55%,
+        #B94720 100%
+    );
+
+    border-right: 1px solid var(--orange-dark);
 }
 
-button[role="tab"]:hover {
-    color: var(--navy) !important;
-    background: rgba(20,184,166,0.06) !important;
+/* Main sidebar headings */
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #FFFFFF !important;
+    font-weight: 700;
 }
 
-button[role="tab"][aria-selected="true"] {
-    color: var(--navy) !important;
-    border-bottom: 3px solid var(--teal) !important;
-    background: rgba(20,184,166,0.10) !important;
+/* General sidebar text outside panels */
+
+[data-testid="stSidebar"] > div {
+    color: #FFFFFF;
 }
 
-/* ===== Generic section cards ===== */
-.section-card,
-.input-panel,
-.info-card,
-.food-note {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
+
+/* ============================================================
+   6. SIDEBAR EXPANDERS
+============================================================ */
+
+[data-testid="stSidebar"] [data-testid="stExpander"] {
+    background: #FFFFFF !important;
+    border: 1px solid #F2D0C0 !important;
+
+    border-radius: 12px !important;
+    margin-bottom: 12px;
+
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
 }
 
-.input-panel {
-    padding: 1rem 1rem 0.75rem 1rem;
-    background: linear-gradient(180deg, #ffffff 0%, #f9fdfd 100%);
+/* Expander headers */
+
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {
+    background: #FFFFFF !important;
+    border-radius: 12px;
+
+    color: #79351D !important;
+    font-weight: 600;
 }
 
-.section-title {
-    font-size: 1.8rem;
-    font-weight: 800;
+/* Text within white expander panels */
+
+[data-testid="stSidebar"] [data-testid="stExpander"] p,
+[data-testid="stSidebar"] [data-testid="stExpander"] label,
+[data-testid="stSidebar"] [data-testid="stExpander"] span {
+    color: #79351D !important;
+}
+
+/* Hover effect */
+
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover {
+    background: #FFF1E9 !important;
+}
+
+
+/* ============================================================
+   7. NAVIGATION TABS
+============================================================ */
+
+button[data-baseweb="tab"] {
+    color: var(--muted);
+    font-weight: 600;
+    border-radius: 8px 8px 0 0;
+}
+
+button[data-baseweb="tab"]:hover {
     color: var(--navy);
-    margin-bottom: 0.9rem;
+    background: rgba(20, 184, 166, 0.07);
 }
 
-/* ===== Metric cards ===== */
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: var(--navy) !important;
+    font-weight: 700;
+}
+
+[data-baseweb="tab-highlight"] {
+    background-color: var(--teal) !important;
+}
+
+[data-baseweb="tab-border"] {
+    background-color: var(--border);
+}
+
+
+/* ============================================================
+   8. CUSTOM HTML FORECAST CARDS
+============================================================ */
+
 .metric-card {
-    background: var(--surface);
+    background: #FFFFFF;
+
     border: 1px solid var(--border);
     border-top: 4px solid var(--teal);
-    border-radius: 18px;
-    padding: 1rem 1rem 0.9rem 1rem;
-    min-height: 126px;
-    box-shadow: var(--shadow);
+
+    border-radius: 14px;
+
+    padding: 16px 18px;
+
+    height: 112px;
+    min-height: 112px;
+    box-sizing: border-box;
+
+    margin-bottom: 8px;
+
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
 }
+
+/* Expected Guests — featured navy card */
 
 .metric-card.primary {
-    background: linear-gradient(135deg, #0f172a 0%, #16324b 100%);
-    border: none;
-    box-shadow: var(--shadow-strong);
+    background: linear-gradient(
+        135deg,
+        #14213D 0%,
+        #173B5B 100%
+    );
+
+    border: 1px solid var(--navy);
+    border-top: 4px solid var(--teal);
 }
 
-.metric-card.primary .metric-label,
-.metric-card.primary .metric-value,
-.metric-card.primary .metric-subtext {
-    color: #ffffff !important;
-}
+/* Likely Range — light teal card */
 
 .metric-card.secondary {
-    background: linear-gradient(135deg, #ecfeff 0%, #ffffff 100%);
-    border-top: 4px solid var(--teal-bright);
+    background: var(--teal-light);
+
+    border: 1px solid var(--teal-border);
+    border-top: 4px solid var(--teal);
 }
 
+
+/* ============================================================
+   9. CUSTOM CARD TYPOGRAPHY
+============================================================ */
+
 .metric-label {
-    font-size: 0.88rem;
-    font-weight: 700;
+    font-size: 0.85rem;
+    font-weight: 600;
+
     color: var(--muted);
-    margin-bottom: 0.5rem;
+    margin-bottom: 5px;
 }
 
 .metric-value {
-    font-size: 2rem;
-    font-weight: 800;
+    font-size: 1.65rem;
+    font-weight: 750;
+
     color: var(--navy);
-    line-height: 1.1;
-    margin-bottom: 0.2rem;
+    line-height: 1.2;
+
+    margin-bottom: 3px;
+    white-space: nowrap;
 }
 
 .metric-subtext {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     color: var(--muted);
     line-height: 1.25;
 }
 
-/* ===== Recommended plan heading ===== */
-.plan-title {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: var(--navy);
-    margin: 0.5rem 0 0.8rem 0;
+/* White text inside featured navy card */
+
+.metric-card.primary .metric-label,
+.metric-card.primary .metric-value,
+.metric-card.primary .metric-subtext {
+    color: #FFFFFF !important;
 }
 
-/* ===== Food cost note ===== */
-.food-note {
-    padding: 1rem 1.1rem;
-    margin-top: 0.7rem;
-    background: linear-gradient(135deg, rgba(20,184,166,0.08), rgba(255,255,255,1));
-    border-left: 4px solid var(--teal);
-}
 
-.food-note-title {
-    font-size: 1.05rem;
-    font-weight: 800;
-    color: var(--navy);
-    margin-bottom: 0.35rem;
-}
+/* ============================================================
+   10. NATIVE STREAMLIT METRIC CARDS
+       Recommended Staffing & Preparation
+============================================================ */
 
-.food-note-main {
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--navy);
-    margin-bottom: 0.25rem;
-}
+[data-testid="stMetric"] {
+    background: #FFFFFF !important;
 
-.food-note-sub {
-    font-size: 0.92rem;
-    color: var(--muted);
-    line-height: 1.45;
-}
-
-/* ===== Inputs ===== */
-.stTextInput > div > div > input,
-.stNumberInput > div > div > input,
-.stDateInput input,
-div[data-baseweb="select"] > div {
-    border-radius: 12px !important;
     border: 1px solid var(--border) !important;
-    background: #ffffff !important;
-    color: var(--text) !important;
+    border-radius: 14px !important;
+
+    padding: 16px 18px !important;
+
+    height: 112px;
+    min-height: 112px;
+
+    box-sizing: border-box;
+
+    margin-bottom: 8px;
+
+    box-shadow: var(--card-shadow);
 }
 
-.stTextInput > div > div > input:focus,
-.stNumberInput > div > div > input:focus,
-.stDateInput input:focus,
-div[data-baseweb="select"] > div:focus-within {
-    border-color: var(--teal) !important;
-    box-shadow: 0 0 0 2px rgba(20,184,166,0.14) !important;
+/* Metric labels */
+
+[data-testid="stMetricLabel"] {
+    color: var(--muted) !important;
+    font-size: 0.85rem;
+    font-weight: 600;
 }
 
-/* ===== Expanders ===== */
-[data-testid="stExpander"] {
+/* Metric values */
+
+[data-testid="stMetricValue"] {
+    color: var(--navy) !important;
+    font-weight: 700;
+}
+
+/* Metric comparison text */
+
+[data-testid="stMetricDelta"] {
+    font-size: 0.75rem;
+}
+
+
+/* ============================================================
+   11. SECTION HEADINGS
+============================================================ */
+
+h1, h2, h3, h4 {
+    color: var(--navy);
+}
+
+.section-title {
+    font-size: 1.45rem;
+    font-weight: 700;
+
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+}
+
+.plan-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+
+    color: var(--navy);
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+
+/* ============================================================
+   12. INPUT FIELDS
+============================================================ */
+
+.stTextInput input,
+.stNumberInput input,
+.stDateInput input {
+    background: #FFFFFF !important;
+    color: var(--navy) !important;
+
+    border-radius: 8px !important;
+}
+
+div[data-baseweb="select"] > div {
+    background: #FFFFFF;
     border: 1px solid var(--border);
-    border-radius: 16px;
-    background: var(--surface);
-    box-shadow: var(--shadow);
-    overflow: hidden;
+    border-radius: 8px;
+}
+
+/* Input focus */
+
+.stTextInput input:focus,
+.stNumberInput input:focus,
+.stDateInput input:focus {
+    border-color: var(--teal) !important;
+    box-shadow: 0 0 0 2px rgba(20,184,166,0.15);
+}
+
+
+/* ============================================================
+   13. SLIDERS
+============================================================ */
+
+[data-testid="stSlider"] [role="slider"] {
+    background-color: var(--teal) !important;
+    border-color: var(--teal) !important;
+}
+
+/* Slider track */
+
+[data-testid="stSlider"] [data-baseweb="slider"] {
+    accent-color: var(--teal);
+}
+
+
+/* ============================================================
+   14. GENERAL EXPANDABLE SECTIONS
+============================================================ */
+
+[data-testid="stExpander"] {
+    background: #FFFFFF;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: var(--card-shadow);
 }
 
 [data-testid="stExpander"] summary {
-    background: rgba(20,184,166,0.06);
-    font-weight: 700;
-    color: var(--navy) !important;
-    border-radius: 16px;
+    color: var(--navy);
+    font-weight: 600;
 }
 
-[data-testid="stExpander"] summary:hover {
-    background: rgba(20,184,166,0.12);
-}
 
-/* ===== Divider / helper text ===== */
-.helper-text {
-    font-size: 0.9rem;
-    color: var(--muted);
-    line-height: 1.45;
-}
+/* ============================================================
+   15. FOOD PREPARATION COST SECTION
+============================================================ */
 
-/* ===== Buttons ===== */
-.stButton > button {
-    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-bright) 100%);
-    color: #06201e !important;
-    font-weight: 700;
-    border: none;
+.food-note {
+    background: #FFFFFF;
+
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--teal);
+
     border-radius: 12px;
-    padding: 0.55rem 1rem;
-    box-shadow: 0 8px 20px rgba(20,184,166,0.18);
+
+    padding: 16px 18px;
+    margin-top: 12px;
+
+    box-shadow: var(--card-shadow);
 }
 
-.stButton > button:hover {
-    filter: brightness(1.03);
+.food-note-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
 }
 
-/* ===== Horizontal rules ===== */
+.food-note-main {
+    font-size: 1.5rem;
+    font-weight: 750;
+    color: var(--navy);
+}
+
+.food-note-sub {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+
+/* ============================================================
+   16. CAPTIONS & SUPPORTING TEXT
+============================================================ */
+
+[data-testid="stCaptionContainer"] {
+    color: var(--muted);
+}
+
+.helper-text {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   17. TABLES & DATAFRAMES
+============================================================ */
+
+[data-testid="stDataFrame"] {
+    background: #FFFFFF;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   18. BUTTONS
+============================================================ */
+
+.stButton > button[kind="primary"],
+.stDownloadButton > button[kind="primary"] {
+    background: var(--teal);
+    color: #062D2B !important;
+
+    border: 1px solid var(--teal);
+    border-radius: 9px;
+
+    font-weight: 700;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stDownloadButton > button[kind="primary"]:hover {
+    background: #0D9488;
+    border-color: #0D9488;
+
+    color: #FFFFFF !important;
+}
+
+
+/* ============================================================
+   19. DIVIDERS
+============================================================ */
+
 hr {
     border: none;
-    border-top: 1px solid #e3eef1;
-    margin: 1rem 0;
+    border-top: 1px solid var(--border);
+    opacity: 0.9;
+
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
 }
+
+
+/* ============================================================
+   20. RESPONSIVE DESIGN
+============================================================ */
+
+@media (max-width: 768px) {
+
+    .block-container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .app-title {
+        font-size: 1.7rem;
+    }
+
+    .metric-card,
+    [data-testid="stMetric"] {
+        height: auto;
+        min-height: 112px;
+        padding: 12px 14px !important;
+    }
+
+    .metric-value {
+        font-size: 1.45rem;
+    }
+
+    .restaurant-summary {
+        padding: 14px;
+    }
+}
+
 </style>
 """, unsafe_allow_html=True)
+
 
 # ---------------------------------------------------------------- header
 
@@ -784,8 +987,8 @@ with tab_day:
         if typ["dow_days_open"] < 5:
             st.warning(f"This restaurant rarely opens on {DOW_NAMES[day.weekday()]}s "
                        f"({typ['dow_days_open']} days in the data), so treat this forecast with caution.")
-        m1, m2 = st.columns(2, gap="medium")
-        m3, m4 = st.columns(2, gap="medium")
+        m1, m2 = st.columns(2)
+        m3, m4 = st.columns(2)
         delta = None
         if not np.isnan(typ["dow_median"]) and typ["dow_median"] > 0:
             delta = f"{(f.expected / typ['dow_median'] - 1):+.0%} vs typical {DOW_NAMES[day.weekday()][:3]}"
