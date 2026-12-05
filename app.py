@@ -592,7 +592,7 @@ with st.sidebar:
 
         CUSTOM_HIST, FLAGGED, EXCLUDED = None, pd.DataFrame(), False
 
-        if source == "Dataset restaurants":
+        if source == "Dataset Restaurants":
             prefs = ["All areas"] + sorted(STORES.prefecture.unique())
             pref = st.selectbox("Area", prefs)
             pool = STORES if pref == "All areas" else STORES[STORES.prefecture == pref]
@@ -695,7 +695,7 @@ tab_day, tab_week, tab_hist, tab_model, tab_about = st.tabs(
 with tab_day:
     c1, c2 = st.columns([1, 2], gap="large")
     with c1:
-        st.subheader("Inputs")
+        st.subheader("Forecast Settings")
         day = st.date_input("Date", date.today() + timedelta(days=1))
         typ = typical_conditions(store_id, day)
         key = f"{store_id}_{DATA_SIG}_{day}"
@@ -718,7 +718,7 @@ with tab_day:
     with c1:
           with st.expander("🌧️ Weather Impact Analysis", expanded=False):
 
-            # What-if: how does rain change the forecast, everything else held fixed?
+            # What-if: How Does rain change the forecast, everything else held fixed?
               grid = pd.DataFrame({"precipitation": np.arange(0, 100.1, 2.5)})  # the slider's full range
               grid = grid.assign(visit_date=day, avg_temperature=temp,
                            reserve_visitors=reservations, holiday=is_holiday)
@@ -734,7 +734,7 @@ with tab_day:
                        alt.Tooltip("high:Q", title="High", format=".0f")])
               now = alt.Chart(pd.DataFrame({"x": [precip]})).mark_rule(color=MUTED, strokeDash=[4, 4]).encode(x="x:Q")
       
-              st.markdown("##### What if it rains?")
+              st.markdown("##### Rainfall Impact on Demand?")
               st.altair_chart((band + line + now).properties(height=220), width="stretch")
               st.caption("Expected guests (line) and 80% range (shaded) at different rain levels, "
                    "with your other inputs held fixed. The dashed line is your current input.")
@@ -766,7 +766,7 @@ with tab_day:
                 f'<div class="metric-card secondary">'
                 f'<div class="metric-label">Likely Range (80%)</div>'
                 f'<div class="metric-value">{f.low:.0f} – {f.high:.0f}</div>'
-                f'<div class="metric-subtext">Estimated demand range</div>'
+                f'<div class="metric-subtext">Estimated Demand Range</div>'
                 f'</div>',
                 unsafe_allow_html=True
           )
@@ -1123,7 +1123,7 @@ with tab_hist:
             tooltip=[alt.Tooltip("Day:N"), alt.Tooltip("store_dow_median:Q", title="Typical guests", format=".0f"),
                      alt.Tooltip("dow_days_open:Q", title="Days in data")])
         st.markdown("##### Typical guests by weekday")
-        st.altair_chart(dchart.properties(height=400), width="stretch")
+        st.altair_chart(dchart.properties(height=240), width="stretch")
 
         if CUSTOM_HIST is not None:
             bt = backtest_custom(CUSTOM_HIST)
@@ -1172,10 +1172,10 @@ with tab_model:
 
     c1, c2 = st.columns(2, gap="large")
     with c1:
-        st.markdown("##### What the model relies on")
+        st.markdown("##### What the Model Relies On")
         imp = IMPORTANCE.sort_values("importance", ascending=False).head(12).copy()
         imp["feature"] = imp["feature"].map(lambda f: FEATURE_LABELS.get(f, f))
-        ichart = alt.Chart(imp).mark_bar(color=BLUE, cornerRadiusTopRight=4, cornerRadiusBottomRight=4, size=16).encode(
+        ichart = alt.Chart(imp).mark_bar(color="#A2555F", cornerRadiusTopRight=4, cornerRadiusBottomRight=4, size=16).encode(
             x=alt.X("importance:Q", title="Importance"),
             y=alt.Y("feature:N", sort="-x", title=None, axis=alt.Axis(labelLimit=240)),
             tooltip=[alt.Tooltip("feature:N"), alt.Tooltip("importance:Q", format=".3f")])
@@ -1190,7 +1190,7 @@ with tab_model:
             x=alt.X("visit_date:T", title=None),
             y=alt.Y("guests:Q", title="Guests", scale=alt.Scale(zero=False)),
             color=alt.Color("series:N", title=None, legend=alt.Legend(orient="top"),
-                            scale=alt.Scale(domain=list(names.values()), range=[INK, BLUE, ORANGE])),
+                            scale=alt.Scale(domain=list(names.values()), range=["#303030", "#A2555F", "#887C75"])),
             strokeDash=alt.StrokeDash("series:N", legend=None,
                                       scale=alt.Scale(domain=list(names.values()), range=[[1, 0], [1, 0], [5, 4]])),
             tooltip=[alt.Tooltip("visit_date:T", title="Date"), alt.Tooltip("series:N", title=""),
