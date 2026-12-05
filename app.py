@@ -24,6 +24,18 @@ from features import (DOW_NAMES, add_calendar_features, attach_store_profiles, c
 
 st.set_page_config(page_title="Restaurant Demand Planner", page_icon="🍽️", layout="wide")
 
+# ---------------------------------------------------------------- header
+
+st.markdown(
+    '<div class="app-title">🍽️ Restaurant Demand Planner</div>',
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    '<div class="app-subtitle">Forecast smarter. Staff efficiently. Reduce food waste.</div>',
+    unsafe_allow_html=True
+)
+
 st.markdown(
     f'<div class="restaurant-summary">'
     f'<strong>{store.air_genre_name}</strong> | {store.air_area_name}'
