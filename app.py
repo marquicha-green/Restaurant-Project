@@ -824,10 +824,12 @@ with tab_day:
             st.markdown(f"### ${plan['food_cost']:,.2f}")
 
         st.markdown(
-            "Estimated food prep costs includes {assumptions['buffer']}% additional preparation. \n"
-            "Labor represents {plan['labor_pct']:.0f}% of expected revenue. \n"
+            f"Estimated food preparation cost includes "
+            f"{assumptions['buffer']}% additional preparation.  \n"
+            f"Labor represents {plan['labor_pct']:.0f}% "
+            f"of expected revenue.  \n"
             "Adjust the ratios in the sidebar to match your restaurant."
-        )   
+        )
 
 # ---------------------------------------------------------------- week ahead
 with tab_week:
