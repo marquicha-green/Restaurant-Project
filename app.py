@@ -823,7 +823,7 @@ with tab_day:
         with food_col2:
             st.markdown(f"### ${plan['food_cost']:,.2f}")
 
-        st.markdown(
+        st.caption(
             f"Estimated food preparation cost includes "
             f"{assumptions['buffer']}% additional preparation.  \n"
             f"Labor represents {plan['labor_pct']:.0f}% "
